@@ -1,0 +1,10 @@
+{
+  "extends": ["next/core-web-vitals", "next/typescript"]
+}
+// Ajouter cette configuration dans votre .eslintrc.json
+{
+  "rules": {
+    "react/no-unescaped-entities": "error",
+    "no-unexpected-multiline": "error"
+  }
+}

@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  /* Force dark text for form inputs to ensure readability on white backgrounds,
+     which is often the default or enforced background for inputs. 
+     Using !important via custom class or just generic styles. */
+  input, textarea, select {
+    @apply text-gray-900 placeholder:text-gray-500;
+  }
+
+  /* In dark mode, if inputs have white background, text stays dark (good).
+     If inputs have dark background, they usually have a utility class like text-white.
+     This base rule provides a sensible default for the "too light text" issue. */
+}

@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int          @id @default(autoincrement())
+  matricule     String       @unique
+  nom_complet   String
+  nationality   String?
+  genre         String?
+  tel           String?
+  mail          String       @unique
+  adresse       String?
+  departement   Departement? @relation(fields: [departementId], references: [id])
+  departementId Int?
+  poste         String?
+  password      String
+  role          String?
+  status        String?
+  
+  // Champs pour la gestion des tentatives de connexion
+  failedLoginAttempts Int      @default(0)
+  isBlocked           Boolean  @default(false)
+  blockedAt           DateTime?
+
+  absences    Absence[]
+  permissions Permission[]
+  retards     Retard[]
+  rapports    Rapport[]
+  logs        Log[]
+  taches      Tache[]
+  Projet      Projet[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
+}
+
+model Absence {
+  id           Int      @id @default(autoincrement())
+  id_user      Int
+  date_absence DateTime
+  motif        String?
+
+  user User @relation(fields: [id_user], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Permission {
+  id        Int      @id @default(autoincrement())
+  id_user   Int
+  datedebut DateTime
+  datefin   DateTime
+  motif     String?
+  status    String?
+  type      String?
+
+  user User @relation(fields: [id_user], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Retard {
+  id          Int      @id @default(autoincrement())
+  id_user     Int
+  date_retard DateTime
+  motif       String?
+  temps       Int
+
+  user User @relation(fields: [id_user], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Log {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  loginAt  DateTime  @default(now())
+  logoutAt DateTime?
+}
+
+model TypeProjet {
+  id   Int    @id @default(autoincrement())
+  type String @unique
+
+  projets Projet[]
+}
+
+model Projet {
+  id            Int         @id @default(autoincrement())
+  typeId        Int
+  type          TypeProjet  @relation(fields: [typeId], references: [id])
+  departementId Int
+  departement   Departement @relation(fields: [departementId], references: [id])
+  name          String
+  partenaire    String
+  echeance      Int
+  chefId        Int
+  chef          User        @relation(fields: [chefId], references: [id])
+  status        String?
+  taches        Tache[]
+  dateDebut     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Rapport {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  content   String?
+  taches    String
+  blockage  String
+  solution  String
+  temps     Boolean
+  date      DateTime
+  createdAt DateTime @default(now())
+}
+
+model Tache {
+  id            Int       @id @default(autoincrement())
+  libelle       String
+  niveau        Int
+  priorite      Int
+  id_user       Int
+  id_projet     Int
+  departementId Int
+  echeance      Int
+  datedebut     DateTime
+  datefin       DateTime?
+  status        String?
+
+  user        User        @relation(fields: [id_user], references: [id])
+  projet      Projet      @relation(fields: [id_projet], references: [id])
+  departement Departement @relation(fields: [departementId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Departement {
+  id          Int      @id @default(autoincrement())
+  titre       String
+  description String?
+  createdAt   DateTime @default(now())
+  users       User[]
+  taches      Tache[]
+
+  Projet Projet[]
+}
