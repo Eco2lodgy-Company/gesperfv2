@@ -55,13 +55,39 @@ DATABASE_URL="postgresql://gesperf_user:Gesperf2025!@localhost:5432/gesperf"
 # Configuration NextAuth (indispensable pour la sécurité)
 # Générez une chaîne aléatoire pour le secret (ex: openssl rand -base64 32)
 NEXTAUTH_SECRET="votre-secret-tres-long-et-securise"
-NEXTAUTH_URL="http://votre-ip-ou-domaine:3000"
+NEXTAUTH_URL="https://alphatek.fr/gesperf"
 
-# Note : Si vous utilisez Supabase pour certaines fonctionnalités, ajoutez les clés ici.
-# Mais l'application a été reconfigurée pour utiliser principalement PostgreSQL local.
+# Note : L'application est configurée pour fonctionner sur le sous-chemin /gesperf
 ```
 
-## 4. Installation et Migration
+## 4. Configuration du Serveur Web (Nginx)
+
+Pour que Gesperf soit accessible via `https://alphatek.fr/gesperf`, vous devez configurer un reverse proxy sur votre serveur (souvent Nginx).
+
+Modifiez votre fichier de configuration Nginx (ex: `/etc/nginx/sites-available/default` ou `alphatek.fr`) :
+
+```nginx
+location /gesperf {
+    proxy_pass http://localhost:3000/gesperf;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection 'upgrade';
+    proxy_set_header Host $host;
+    proxy_cache_bypass $http_upgrade;
+    
+    # Pour gérer les gros uploads si nécessaire
+    client_max_body_size 50M;
+}
+```
+
+Après avoir modifié la configuration, testez et redémarrez Nginx :
+
+```bash
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+## 5. Installation et Migration
 
 Installez les dépendances et mettez à jour la base de données :
 
