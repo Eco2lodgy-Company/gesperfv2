@@ -37,13 +37,13 @@ export default function AdminAbsencePage() {
       setIsRefreshing(true);
 
       // 1. Fetch All Employees
-      const agentsResponse = await fetch('/api/users/list?role=employe');
+      const agentsResponse = await fetch('/gesperf/api/users/list?role=employe');
       if (agentsResponse.ok) {
         setAgents(await agentsResponse.json());
       }
 
       // 2. Fetch Admin Overview Data
-      const overviewResponse = await fetch('/api/absences/overview');
+      const overviewResponse = await fetch('/gesperf/api/absences/overview');
       if (!overviewResponse.ok) throw new Error('Erreur lors de la récupération des données');
       const overviewData = await overviewResponse.json();
       setData(overviewData);
@@ -70,7 +70,7 @@ export default function AdminAbsencePage() {
     setSubmitting(true);
     try {
       // Reusing the generic POST endpoint
-      const response = await fetch('/api/headside/absences/', {
+      const response = await fetch('/gesperf/api/headside/absences/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newAbsence),

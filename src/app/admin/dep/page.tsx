@@ -175,7 +175,7 @@ export default function DepartementsPage() {
     setError(null);
     
     try {
-      const response = await fetch("/api/departement");
+      const response = await fetch("/gesperf/api/departement");
       
       if (!response.ok) {
         throw new Error(`Erreur ${response.status}: Impossible de récupérer les départements`);
@@ -247,7 +247,7 @@ export default function DepartementsPage() {
     }
     
     try {
-      const response = await fetch("/api/departement/add", {
+      const response = await fetch("/gesperf/api/departement/add", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -296,7 +296,7 @@ export default function DepartementsPage() {
     }
     
     try {
-      const response = await fetch("/api/departement/edit", {
+      const response = await fetch("/gesperf/api/departement/edit", {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

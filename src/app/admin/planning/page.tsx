@@ -178,7 +178,7 @@ const PlanningPage = () => {
 
     try {
       // Récupérer les départements
-      const deptResponse = await fetch('/api/departement');
+      const deptResponse = await fetch('/gesperf/api/departement');
       if (!deptResponse.ok) {
         throw new Error('Erreur lors de la récupération des départements');
       }
@@ -186,7 +186,7 @@ const PlanningPage = () => {
       setDepartments(deptData);
 
       // Récupérer les utilisateurs
-      const usersResponse = await fetch('/api/users');
+      const usersResponse = await fetch('/gesperf/api/users');
       if (!usersResponse.ok) {
         throw new Error('Erreur lors de la récupération des utilisateurs');
       }
@@ -195,7 +195,7 @@ const PlanningPage = () => {
       setUsers(usersData.data);
 
       // Récupérer les projets
-      const projetsResponse = await fetch('/api/projets');
+      const projetsResponse = await fetch('/gesperf/api/projets');
       if (!projetsResponse.ok) {
         throw new Error('Erreur lors de la récupération des projets');
       }
@@ -204,7 +204,7 @@ const PlanningPage = () => {
       setProjets(projetsData.data);
 
       // Récupérer les tâches
-      const tachesResponse = await fetch('/api/taches');
+      const tachesResponse = await fetch('/gesperf/api/taches');
       if (!tachesResponse.ok) {
         throw new Error('Erreur lors de la récupération des tâches');
       }
@@ -343,7 +343,7 @@ const PlanningPage = () => {
         // FOCUS SUR LES PROJETS
         debugInfo += '\n--- TENTATIVE DE RÉCUPÉRATION DES PROJETS ---\n';
         try {
-          const projetsResponse = await fetch('/api/projets');
+          const projetsResponse = await fetch('/gesperf/api/projets');
           debugInfo += `Statut de réponse projets: ${projetsResponse.status}\n`;
 
           if (!projetsResponse.ok) {
@@ -388,7 +388,7 @@ const PlanningPage = () => {
         // FOCUS SUR LES TÂCHES
         debugInfo += '\n--- TENTATIVE DE RÉCUPÉRATION DES TÂCHES ---\n';
         try {
-          const tachesResponse = await fetch('/api/taches');
+          const tachesResponse = await fetch('/gesperf/api/taches');
           debugInfo += `Statut de réponse tâches: ${tachesResponse.status}\n`;
 
           if (!tachesResponse.ok) {

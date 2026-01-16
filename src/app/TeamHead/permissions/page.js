@@ -114,7 +114,7 @@ export default function PermissionPage() {
       const fetchLeaves = async () => {
         const userId = localStorage.getItem("userId");
         try {
-          const response = await fetch('/api/headside/permissions/' + userId);
+          const response = await fetch('/gesperf/api/headside/permissions/' + userId);
           if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
           const data = await response.json();
           setPermissions(data);
@@ -134,7 +134,7 @@ export default function PermissionPage() {
     setLoading(true);
     const userId = localStorage.getItem("userId");
     try {
-      const response = await fetch('/api/headside/permissions/' + userId);
+      const response = await fetch('/gesperf/api/headside/permissions/' + userId);
       if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
       const data = await response.json();
       setPermissions(data);
@@ -192,7 +192,7 @@ export default function PermissionPage() {
     ) + 1;
 
     try {
-      const response = await fetch('/api/employees/permissions', {
+      const response = await fetch('/gesperf/api/employees/permissions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

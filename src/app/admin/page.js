@@ -49,12 +49,12 @@ export default function Dashboard() {
       try {
         const [activeUsersRes, assignedTasksRes, completedProjectsRes, totalHoursRes, projectStatusRes, workloadEvolutionRes] =
           await Promise.all([
-            fetch("/api/dashboardAdmin/empActif").then((res) => res.json()),
-            fetch("/api/dashboardAdmin/astask").then((res) => res.json()),
-            fetch("/api/dashboardAdmin/endProjects").then((res) => res.json()),
-            fetch("/api/dashboardAdmin/workh").then((res) => res.json()),
-            fetch("/api/dashboardAdmin/pstatus").then((res) => res.json()),
-            fetch("/api/dashboardAdmin/workload").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/empActif").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/astask").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/endProjects").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/workh").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/pstatus").then((res) => res.json()),
+            fetch("/gesperf/api/dashboardAdmin/workload").then((res) => res.json()),
           ]);
 
         // Update stats

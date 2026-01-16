@@ -42,13 +42,13 @@ export default function AbsenceListPage() {
       setIsRefreshing(true);
 
       // 1. Fetch Agents for dropdown (keep existing agent fetch logic if needed for creating new absence)
-      const agentsResponse = await fetch('/api/headside/agents/' + userIdd);
+      const agentsResponse = await fetch('/gesperf/api/headside/agents/' + userIdd);
       if (agentsResponse.ok) {
         setAgents(await agentsResponse.json());
       }
 
       // 2. Fetch Overview Data
-      const overviewResponse = await fetch('/api/headside/absences/overview/' + userIdd);
+      const overviewResponse = await fetch('/gesperf/api/headside/absences/overview/' + userIdd);
       if (!overviewResponse.ok) throw new Error('Erreur lors de la récupération des données');
       const overviewData = await overviewResponse.json();
       setData(overviewData);
@@ -74,7 +74,7 @@ export default function AbsenceListPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/headside/absences/', {
+      const response = await fetch('/gesperf/api/headside/absences/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newAbsence),

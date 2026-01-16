@@ -26,7 +26,7 @@ export default function RetardListPage() {
     // const userIdd=localStorage.getItem('userId'); // Admin sees all
     const fetchAgents = async () => {
       try {
-        const response = await fetch('/api/users/list?role=employe');
+        const response = await fetch('/gesperf/api/users/list?role=employe');
         if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
         const data = await response.json();
         setUserList(data);
@@ -41,7 +41,7 @@ export default function RetardListPage() {
 
     const fetchLate = async () => {
       try {
-        const response = await fetch('/api/headside/retards');
+        const response = await fetch('/gesperf/api/headside/retards');
         if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
         const data = await response.json();
         setLateList(data);
@@ -65,7 +65,7 @@ export default function RetardListPage() {
 
     // Envoi des données au backend
     try {
-      const response = await fetch('/api/headside/retards', {  // URL de l'API pour ajouter un retard
+      const response = await fetch('/gesperf/api/headside/retards', {  // URL de l'API pour ajouter un retard
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -164,7 +164,7 @@ export default function ProjectsPage() {
     const userIdd = localStorage.getItem('userId');
     const fetchProjects = async () => {
       try {
-        const response = await fetch('/api/headside/projets/listes/' + userIdd);
+        const response = await fetch('/gesperf/api/headside/projets/listes/' + userIdd);
         if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
         const data = await response.json();
         setProjects(data);
@@ -223,7 +223,7 @@ export default function ProjectsPage() {
     setIsRefreshing(true);
     try {
       const userIdd = localStorage.getItem('userId');
-      const response = await fetch('/api/headside/projets/listes/' + userIdd);
+      const response = await fetch('/gesperf/api/headside/projets/listes/' + userIdd);
       if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
       const data = await response.json();
       setProjects(data);

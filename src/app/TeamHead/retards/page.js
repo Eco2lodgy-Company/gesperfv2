@@ -44,13 +44,13 @@ export default function RetardListPage() {
 
     try {
       // Récupérer les agents
-      const agentsResponse = await fetch('/api/headside/agents/' + userIdd);
+      const agentsResponse = await fetch('/gesperf/api/headside/agents/' + userIdd);
       if (!agentsResponse.ok) throw new Error('Erreur lors de la récupération des agents');
       const agentsData = await agentsResponse.json();
       setUserList(agentsData);
 
       // Récupérer les retards
-      const retardsResponse = await fetch('/api/headside/retards/' + userIdd);
+      const retardsResponse = await fetch('/gesperf/api/headside/retards/' + userIdd);
       if (!retardsResponse.ok) throw new Error('Erreur lors de la récupération des retards');
       const retardsData = await retardsResponse.json();
       setLateList(retardsData);
@@ -71,7 +71,7 @@ export default function RetardListPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/headside/retards', {
+      const response = await fetch('/gesperf/api/headside/retards', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

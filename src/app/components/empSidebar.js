@@ -75,7 +75,7 @@ export default function EmpSidebar() {
   }, [router]);
 
   const fetchData = async (userId) => {
-    const pendingResponse = await fetch('/api/userSide/tasks/pending/' + userId);
+    const pendingResponse = await fetch('/gesperf/api/userSide/tasks/pending/' + userId);
     if (pendingResponse.ok) {
       const pendingData = await pendingResponse.json();
       setPendingTasks(pendingData.data);
@@ -89,7 +89,7 @@ export default function EmpSidebar() {
   const handleLogout = async () => {
     try {
       // Appel à l'API de déconnexion pour supprimer le cookie
-      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      const response = await fetch('/gesperf/api/auth/logout', { method: 'POST' });
 
       if (response.ok) {
         localStorage.removeItem('userId');

@@ -295,7 +295,7 @@ const WeeklyReports = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/rapport/add', {
+      const response = await fetch('/gesperf/api/rapport/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

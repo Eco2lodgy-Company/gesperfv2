@@ -148,7 +148,7 @@ export default function PermissionPage() {
     setSubmitting(true);
     
     try {
-      const response = await fetch('/api/employees/permissions', {
+      const response = await fetch('/gesperf/api/employees/permissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newPermission),

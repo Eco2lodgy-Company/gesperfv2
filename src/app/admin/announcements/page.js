@@ -30,8 +30,8 @@ export default function AdminAnnouncementsPage() {
         setLoading(true);
         try {
             const [annRes, setRes] = await Promise.all([
-                fetch('/api/announcements'),
-                fetch('/api/settings')
+                fetch('/gesperf/api/announcements'),
+                fetch('/gesperf/api/settings')
             ]);
 
             const annData = await annRes.json();
@@ -96,7 +96,7 @@ export default function AdminAnnouncementsPage() {
         formData.append('file', file);
 
         try {
-            const res = await fetch('/api/upload', {
+            const res = await fetch('/gesperf/api/upload', {
                 method: 'POST',
                 body: formData
             });
@@ -104,7 +104,7 @@ export default function AdminAnnouncementsPage() {
 
             if (data.url) {
                 // Update settings
-                await fetch('/api/settings', {
+                await fetch('/gesperf/api/settings', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ loginBackgroundImage: data.url })

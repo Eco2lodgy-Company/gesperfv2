@@ -21,7 +21,7 @@ export default function TypesPage() {
 
   const fetchTypes = async () => {
     try {
-      const response = await fetch('/api/projectType', { cache: 'no-store' });
+      const response = await fetch('/gesperf/api/projectType', { cache: 'no-store' });
       if (!response.ok) {
         throw new Error('Erreur lors de la récupération des types');
       }
@@ -43,7 +43,7 @@ export default function TypesPage() {
 
   const handleAddType = async () => {
     try {
-      const response = await fetch('/api/projectType/add', {
+      const response = await fetch('/gesperf/api/projectType/add', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -80,7 +80,7 @@ export default function TypesPage() {
     if (!editingType) return;
 
     try {
-      const response = await fetch('/api/projectType/edit', {
+      const response = await fetch('/gesperf/api/projectType/edit', {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

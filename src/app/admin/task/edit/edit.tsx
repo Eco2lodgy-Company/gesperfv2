@@ -85,7 +85,7 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
         }
 
         try {
-            const response = await fetch('/api/tache/edit', {
+            const response = await fetch('/gesperf/api/tache/edit', {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',

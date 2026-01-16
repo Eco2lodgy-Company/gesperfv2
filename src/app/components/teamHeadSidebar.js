@@ -56,7 +56,7 @@ export default function RespSidebar() {
       setIsLoggingOut(true);
 
       // Appel API pour invalider la session côté serveur (supprimer le cookie)
-      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      const response = await fetch('/gesperf/api/auth/logout', { method: 'POST' });
 
       if (response.ok) {
         // Nettoyage du localStorage

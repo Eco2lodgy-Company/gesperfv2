@@ -110,7 +110,7 @@ export default function SIDEBAR() {
       setIsLoggingOut(true);
 
       // Appel à l'API pour supprimer le cookie
-      const response = await fetch('/api/auth/logout', { method: 'POST' });
+      const response = await fetch('/gesperf/api/auth/logout', { method: 'POST' });
 
       if (!response.ok) {
         throw new Error('Erreur API déconnexion');

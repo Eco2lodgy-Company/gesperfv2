@@ -199,7 +199,7 @@ const WeeklyReports = () => {
 
     // Charger TOUTES les tâches
     try {
-      const tasksResponse = await fetch('/api/tache');
+      const tasksResponse = await fetch('/gesperf/api/tache');
       if (tasksResponse.ok) {
         const tasksData = await tasksResponse.json();
         setTasks(tasksData.data || tasksData);
@@ -214,7 +214,7 @@ const WeeklyReports = () => {
 
     // Charger TOUS les rapports
     try {
-      const reportsResponse = await fetch('/api/rapport');
+      const reportsResponse = await fetch('/gesperf/api/rapport');
       if (reportsResponse.ok) {
         const reportsData = await reportsResponse.json();
         const reportsArray = reportsData.data || reportsData;
@@ -315,7 +315,7 @@ const WeeklyReports = () => {
     try {
       console.log('FormData being sent:', formData);
 
-      const response = await fetch('/api/rapport/add', {
+      const response = await fetch('/gesperf/api/rapport/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData), // Directly send formData

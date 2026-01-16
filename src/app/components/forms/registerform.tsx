@@ -137,7 +137,7 @@ export default function RegisterForm() {
     try {
       // En situation réelle, ce serait un appel API
       // Exemple:
-      // const response = await fetch('/api/users/register', {
+      // const response = await fetch('/gesperf/api/users/register', {
       //   method: 'POST',
       //   headers: { 'Content-Type': 'application/json' },
       //   body: JSON.stringify(newUser)

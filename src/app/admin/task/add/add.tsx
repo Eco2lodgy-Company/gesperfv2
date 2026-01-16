@@ -102,7 +102,7 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
     }
 
     try {
-      const response = await fetch('/api/tache/add', {
+      const response = await fetch('/gesperf/api/tache/add', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

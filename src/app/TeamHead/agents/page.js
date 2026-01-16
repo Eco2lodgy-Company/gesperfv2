@@ -91,7 +91,7 @@ export default function AgentListPage() {
     }
 
     try {
-      const response = await fetch('/api/headside/agents/' + userIdd);
+      const response = await fetch('/gesperf/api/headside/agents/' + userIdd);
       if (!response.ok) throw new Error('Erreur lors de la récupération des agents');
       const data = await response.json();
       setAgents(data);
@@ -258,7 +258,7 @@ export default function AgentListPage() {
     if (!selectedAgent) return;
 
     try {
-      const response = await fetch('/api/users/delete', {
+      const response = await fetch('/gesperf/api/users/delete', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id_user: selectedAgent.id_user })

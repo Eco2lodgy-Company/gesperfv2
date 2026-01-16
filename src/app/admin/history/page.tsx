@@ -31,7 +31,7 @@ export interface User {
       async function fetchData() {
         try {
           // Récupérer les utilisateurs via votre endpoint
-          const usersResponse = await fetch('/api/users');
+          const usersResponse = await fetch('/gesperf/api/users');
           if (!usersResponse.ok) throw new Error('Erreur lors de la récupération des utilisateurs');
           
           const usersData: User[] = await usersResponse.json();
@@ -44,7 +44,7 @@ export interface User {
           setUsers(usersDict);
           
           // Récupérer les logs via votre endpoint
-          const logsResponse = await fetch('/api/history');
+          const logsResponse = await fetch('/gesperf/api/history');
           if (!logsResponse.ok) throw new Error('Erreur lors de la récupération des logs');
           
           const logsData: Log[] = await logsResponse.json();

@@ -61,7 +61,7 @@ function TaskManagementPage() {
   const fetchTasks = async () => {
     setLoading(true);
     try {
-      const response = await fetch('/api/tache');
+      const response = await fetch('/gesperf/api/tache');
       const data = await response.json();
       const fetchedTasks = Array.isArray(data.data) ? data.data : [];
       setTasks(fetchedTasks);
@@ -143,7 +143,7 @@ function TaskManagementPage() {
     if (!window.confirm('Êtes-vous sûr de vouloir supprimer cette tâche ?')) return;
 
     try {
-      const response = await fetch('/api/tache/delete', {
+      const response = await fetch('/gesperf/api/tache/delete', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),

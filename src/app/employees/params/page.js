@@ -265,7 +265,7 @@ export default function ProfilePage() {
 
     const handleLogout = async () => {
         try {
-            const response = await fetch('/api/auth/logout', {
+            const response = await fetch('/gesperf/api/auth/logout', {
                 method: 'POST',
                 headers: { 'Cache-Control': 'no-cache' }
             });

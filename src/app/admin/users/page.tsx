@@ -159,7 +159,7 @@ export default function UsersPage() {
 
     try {
       // Chargement des utilisateurs
-      const usersResponse = await fetch('/api/users', { cache: 'no-store' });
+      const usersResponse = await fetch('/gesperf/api/users', { cache: 'no-store' });
       if (!usersResponse.ok) {
         throw new Error(`Erreur ${usersResponse.status}: Impossible de récupérer les utilisateurs`);
       }
@@ -183,7 +183,7 @@ export default function UsersPage() {
       setFilteredUsers(validUsers);
 
       // Chargement des départements
-      const departmentsResponse = await fetch('/api/departement');
+      const departmentsResponse = await fetch('/gesperf/api/departement');
       if (!departmentsResponse.ok) {
         throw new Error(
           `Erreur ${departmentsResponse.status}: Impossible de récupérer les départements`
@@ -267,7 +267,7 @@ export default function UsersPage() {
     }
 
     try {
-      const response = await fetch('/api/users/add', {
+      const response = await fetch('/gesperf/api/users/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newUser),
@@ -323,7 +323,7 @@ export default function UsersPage() {
       return;
     }
     try {
-      const response = await fetch('/api/users/edit', {
+      const response = await fetch('/gesperf/api/users/edit', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingUser),
@@ -395,7 +395,7 @@ export default function UsersPage() {
     }
 
     try {
-      const response = await fetch('/api/users/reset-password', {
+      const response = await fetch('/gesperf/api/users/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.id_user }),
@@ -492,7 +492,7 @@ export default function UsersPage() {
     setError(null);
 
     try {
-      const response = await fetch('/api/users');
+      const response = await fetch('/gesperf/api/users');
       if (!response.ok) {
         throw new Error('Erreur lors de la récupération des utilisateurs');
       }

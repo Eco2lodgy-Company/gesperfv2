@@ -78,7 +78,7 @@ export default function LOGIN() {
     setError("");
 
     try {
-      const response = await fetch("/api/users/userMail", {
+      const response = await fetch("/gesperf/api/users/userMail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -103,7 +103,7 @@ export default function LOGIN() {
       localStorage.setItem("userId", id_user);
 
       // Ajout des logs
-      const logResponse = await fetch("/api/logs", {
+      const logResponse = await fetch("/gesperf/api/logs", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

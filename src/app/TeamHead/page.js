@@ -102,12 +102,12 @@ export default function TeamHeadDashboard() {
 
       // Fetch everything for this TeamHead
       const [progressRes, doneRes, lateRes, totalRes, pendingRes, tasksRes] = await Promise.all([
-        fetch('/api/userSide/tasks/progress/' + userId).then(res => res.json()),
-        fetch('/api/userSide/tasks/done/' + userId).then(res => res.json()),
-        fetch('/api/userSide/tasks/late/' + userId).then(res => res.json()),
-        fetch('/api/userSide/tasks/list/' + userId).then(res => res.json()),
-        fetch('/api/userSide/tasks/pending/' + userId).then(res => res.json()),
-        fetch('/api/userSide/tasks/tasks/' + userId).then(res => res.json())
+        fetch('/gesperf/api/userSide/tasks/progress/' + userId).then(res => res.json()),
+        fetch('/gesperf/api/userSide/tasks/done/' + userId).then(res => res.json()),
+        fetch('/gesperf/api/userSide/tasks/late/' + userId).then(res => res.json()),
+        fetch('/gesperf/api/userSide/tasks/list/' + userId).then(res => res.json()),
+        fetch('/gesperf/api/userSide/tasks/pending/' + userId).then(res => res.json()),
+        fetch('/gesperf/api/userSide/tasks/tasks/' + userId).then(res => res.json())
       ]);
 
       if (progressRes.data !== undefined) setOnGoingTasks(progressRes.data);

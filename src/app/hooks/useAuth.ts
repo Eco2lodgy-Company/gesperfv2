@@ -42,7 +42,7 @@ export function useAuth(options: UseAuthOptions = {}) {
             try {
                 // Déduplication des requêtes de vérification
                 if (!sharedVerifyPromise) {
-                    sharedVerifyPromise = fetch('/api/auth/verify', {
+                    sharedVerifyPromise = fetch('/gesperf/api/auth/verify', {
                         method: 'GET',
                         credentials: 'include',
                         headers: { 'Cache-Control': 'no-cache' }

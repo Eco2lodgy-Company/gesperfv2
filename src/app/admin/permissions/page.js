@@ -50,7 +50,7 @@ export default function AdminPermissionPage() {
     const fetchLeaves = async () => {
         setLoading(true);
         try {
-            const response = await fetch('/api/permission');
+            const response = await fetch('/gesperf/api/permission');
             if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
             const data = await response.json();
             setPermissions(data);

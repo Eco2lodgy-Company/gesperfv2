@@ -193,7 +193,7 @@ export default function TaskManagementPage() {
         const [employeesRes, projectsRes, departementsRes, tasksRes] = await Promise.all([
           fetch(`/api/headside/agents/${userId}`).then((res) => res.json()),
           fetch(`/api/headside/projets/listes/${userId}`).then((res) => res.json()),
-          fetch('/api/departement').then((res) => res.json()),
+          fetch('/gesperf/api/departement').then((res) => res.json()),
           fetch(`/api/tasks/list/${userId}`).then((res) => res.json()),
         ]);
 
@@ -251,7 +251,7 @@ export default function TaskManagementPage() {
           body: JSON.stringify(newTask),
         });
       } else {
-        response = await fetch('/api/tache/add/', {
+        response = await fetch('/gesperf/api/tache/add/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newTask),

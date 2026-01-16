@@ -73,7 +73,7 @@ export default function Projects() {
 
   const fetchProjects = async () => {
     try {
-      const response = await fetch('/api/projects/details');
+      const response = await fetch('/gesperf/api/projects/details');
       const result = await response.json();
 
       if (result.data) {
@@ -102,7 +102,7 @@ export default function Projects() {
 
   const fetchProjectTypes = async () => {
     try {
-      const response = await fetch('/api/projectType');
+      const response = await fetch('/gesperf/api/projectType');
       const result = await response.json();
       return result;
     } catch (error) {
@@ -112,7 +112,7 @@ export default function Projects() {
 
   const fetchDepartement = async () => {
     try {
-      const response = await fetch('/api/departement');
+      const response = await fetch('/gesperf/api/departement');
       const result = await response.json();
       return result;
     } catch (error) {
@@ -122,7 +122,7 @@ export default function Projects() {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch('/api/users');
+      const response = await fetch('/gesperf/api/users');
       const result = await response.json();
 
       return result.data || []; // Retourne uniquement la liste des utilisateurs
@@ -136,7 +136,7 @@ export default function Projects() {
     e.preventDefault();
 
     try {
-      const response = await fetch('/api/projects/add', {
+      const response = await fetch('/gesperf/api/projects/add', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -174,7 +174,7 @@ export default function Projects() {
     e.preventDefault();
 
     try {
-      const response = await fetch('/api/projects/edit', {
+      const response = await fetch('/gesperf/api/projects/edit', {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ export default function Projects() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer ce projet ?')) return;
 
     try {
-      const response = await fetch('/api/projects/delete', {
+      const response = await fetch('/gesperf/api/projects/delete', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
