@@ -55,8 +55,8 @@ export default function AdminAnnouncementsPage() {
         try {
             const method = currentAnnouncement.id ? 'PUT' : 'POST';
             const url = currentAnnouncement.id
-                ? `/api/announcements/${currentAnnouncement.id}`
-                : '/api/announcements';
+                ? `/gesperf/api/announcements/${currentAnnouncement.id}`
+                : '/gesperf/api/announcements';
 
             const response = await fetch(url, {
                 method,

@@ -86,9 +86,9 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
 
   // Fetch all necessary data on component mount
   useEffect(() => {
-    fetchData('/api/users', setUsers);
-    fetchData('/api/projects', setProjects);
-    fetchData('/api/departement', setDepartments);
+    fetchData('/gesperf/api/users', setUsers);
+    fetchData('/gesperf/api/projects', setProjects);
+    fetchData('/gesperf/api/departement', setDepartments);
   }, []);
 
   // Handle Task Submission

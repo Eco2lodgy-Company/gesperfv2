@@ -530,7 +530,7 @@ const PlanningPage = () => {
 
     try {
       const isEdit = !!modalData.id_tache;
-      const endpoint = isEdit ? `/api/tache/${modalData.id_tache}` : '/api/tache/add';
+      const endpoint = isEdit ? `/gesperf/api/tache/${modalData.id_tache}` : '/gesperf/api/tache/add';
       const method = isEdit ? 'PUT' : 'POST';
 
       console.log('**********************************');

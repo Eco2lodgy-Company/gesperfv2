@@ -1,51 +1,37 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-
-const dataPath = path.join(process.cwd(), 'src/data/announcements.json');
-
-const getAnnouncements = () => {
-    if (!fs.existsSync(dataPath)) return [];
-    const fileData = fs.readFileSync(dataPath, 'utf8');
-    try {
-        return JSON.parse(fileData);
-    } catch (e) {
-        return [];
-    }
-};
-
-const saveAnnouncements = (data) => {
-    fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), 'utf8');
-};
+import prisma from "@/lib/prisma";
 
 export async function PUT(request, { params }) {
-    const { id } = params;
+    const id = parseInt(params.id);
     try {
         const body = await request.json();
-        let announcements = getAnnouncements();
 
-        const index = announcements.findIndex(a => a.id === id);
-        if (index === -1) {
-            return NextResponse.json({ error: 'Announcement not found' }, { status: 404 });
-        }
+        // Convertir les dates si présentes
+        const data = { ...body };
+        if (data.startDate) data.startDate = new Date(data.startDate);
+        if (data.endDate) data.endDate = new Date(data.endDate);
 
-        announcements[index] = { ...announcements[index], ...body };
-        saveAnnouncements(announcements);
+        const updated = await prisma.announcement.update({
+            where: { id: id },
+            data: data
+        });
 
-        return NextResponse.json(announcements[index]);
+        return NextResponse.json(updated);
     } catch (error) {
+        console.error("Failed to update announcement:", error);
         return NextResponse.json({ error: 'Failed to update announcement' }, { status: 500 });
     }
 }
 
 export async function DELETE(request, { params }) {
-    const { id } = params;
+    const id = parseInt(params.id);
     try {
-        let announcements = getAnnouncements();
-        const filtered = announcements.filter(a => a.id !== id);
-        saveAnnouncements(filtered);
+        await prisma.announcement.delete({
+            where: { id: id }
+        });
         return NextResponse.json({ success: true });
     } catch (error) {
+        console.error("Failed to delete announcement:", error);
         return NextResponse.json({ error: 'Failed to delete announcement' }, { status: 500 });
     }
 }

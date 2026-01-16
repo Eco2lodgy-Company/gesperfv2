@@ -17,8 +17,18 @@ async function main() {
   await prisma.absence.deleteMany();
   await prisma.user.deleteMany();
   await prisma.departement.deleteMany();
+  await prisma.setting.deleteMany();
 
   console.log('✅ Base de données nettoyée');
+
+  // Créer les réglages par défaut
+  await prisma.setting.create({
+    data: { key: 'loginBackgroundImage', value: '/loginpg.png' }
+  });
+  await prisma.setting.create({
+    data: { key: 'siteName', value: 'GesPerf' }
+  });
+
 
   // Créer les départements
   const departements = await Promise.all([

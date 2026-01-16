@@ -153,3 +153,21 @@ model Departement {
 
   Projet Projet[]
 }
+
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  content   String
+  color     String   @default("#3b82f6")
+  active    Boolean  @default(true)
+  startDate DateTime?
+  endDate   DateTime?
+  createdAt DateTime @default(now())
+}
+
+

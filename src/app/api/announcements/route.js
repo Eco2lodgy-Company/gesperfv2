@@ -1,33 +1,14 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-
-const dataPath = path.join(process.cwd(), 'src/data/announcements.json');
-
-// Helper to read data
-const getAnnouncements = () => {
-    if (!fs.existsSync(dataPath)) {
-        fs.writeFileSync(dataPath, '[]', 'utf8');
-        return [];
-    }
-    const fileData = fs.readFileSync(dataPath, 'utf8');
-    try {
-        return JSON.parse(fileData);
-    } catch (e) {
-        return [];
-    }
-};
-
-// Helper to write data
-const saveAnnouncements = (data) => {
-    fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), 'utf8');
-};
+import prisma from "@/lib/prisma";
 
 export async function GET() {
     try {
-        const announcements = getAnnouncements();
+        const announcements = await prisma.announcement.findMany({
+            orderBy: { createdAt: 'desc' }
+        });
         return NextResponse.json(announcements);
     } catch (error) {
+        console.error("Failed to fetch announcements:", error);
         return NextResponse.json({ error: 'Failed to fetch announcements' }, { status: 500 });
     }
 }
@@ -35,23 +16,20 @@ export async function GET() {
 export async function POST(request) {
     try {
         const body = await request.json();
-        const announcements = getAnnouncements();
 
-        const newAnnouncement = {
-            id: Date.now().toString(),
-            content: body.content,
-            color: body.color || '#3b82f6', // Default blue
-            startDate: body.startDate,
-            endDate: body.endDate,
-            active: body.active !== undefined ? body.active : true,
-            createdAt: new Date().toISOString()
-        };
-
-        announcements.unshift(newAnnouncement);
-        saveAnnouncements(announcements);
+        const newAnnouncement = await prisma.announcement.create({
+            data: {
+                content: body.content,
+                color: body.color || '#3b82f6',
+                startDate: body.startDate ? new Date(body.startDate) : null,
+                endDate: body.endDate ? new Date(body.endDate) : null,
+                active: body.active !== undefined ? body.active : true,
+            }
+        });
 
         return NextResponse.json(newAnnouncement);
     } catch (error) {
+        console.error("Failed to create announcement:", error);
         return NextResponse.json({ error: 'Failed to create announcement' }, { status: 500 });
     }
 }

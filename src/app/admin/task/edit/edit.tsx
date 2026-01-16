@@ -71,9 +71,9 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
     };
 
     useEffect(() => {
-        fetchData('/api/users', setUsers);
-        fetchData('/api/projects', setProjects);
-        fetchData('/api/departement', setDepartments);
+        fetchData('/gesperf/api/users', setUsers);
+        fetchData('/gesperf/api/projects', setProjects);
+        fetchData('/gesperf/api/departement', setDepartments);
     }, []);
 
     const handleUpdateTask = async (e: React.FormEvent) => {

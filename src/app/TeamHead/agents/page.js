@@ -175,11 +175,11 @@ export default function AgentListPage() {
       let url, method, body;
 
       if (isEditing) {
-        url = '/api/users/edit';
+        url = '/gesperf/api/users/edit';
         method = 'PUT';
         body = { ...newAgent, id_user: newAgent.id }; // L'API edit attend id ou id_user
       } else {
-        url = '/api/headside/agents/add';
+        url = '/gesperf/api/headside/agents/add';
         method = 'POST';
         body = { ...newAgent, id_createur: userIdd };
       }
