@@ -1,8 +1,5 @@
-import { supabase } from "@/lib/SupabaseClient";
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
+import prisma from "@/lib/prisma";
 
 // 🔹 Vérifier si une absence existe
 export async function POST(req: Request) {
