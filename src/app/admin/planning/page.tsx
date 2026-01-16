@@ -584,7 +584,7 @@ const PlanningPage = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`/api/taches/${modalData.id_tache}`, {
+      const response = await fetch(`/gesperf/api/taches/${modalData.id_tache}`, {
         method: 'DELETE',
       });
 

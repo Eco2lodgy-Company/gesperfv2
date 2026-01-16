@@ -162,7 +162,7 @@ const WeeklyReports = () => {
     
     // Charger les tâches de l'utilisateur
     try {
-      const tasksResponse = await fetch(`/api/tache/${userId}`);
+      const tasksResponse = await fetch(`/gesperf/api/tache/${userId}`);
       if (tasksResponse.ok) {
         const tasksData = await tasksResponse.json();
         setTasks(tasksData);
@@ -177,7 +177,7 @@ const WeeklyReports = () => {
     
     // Charger les rapports de l'utilisateur
     try {
-      const reportsResponse = await fetch(`/api/rapport/${userId}`);
+      const reportsResponse = await fetch(`/gesperf/api/rapport/${userId}`);
       if (reportsResponse.ok) {
         const reportsData = await reportsResponse.json();
         setReports(reportsData);

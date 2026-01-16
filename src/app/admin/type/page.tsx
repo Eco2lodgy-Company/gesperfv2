@@ -122,7 +122,7 @@ export default function TypesPage() {
     if (!confirmDelete) return;
 
     try {
-      const response = await fetch(`/api/projectType/delete?id=${id}`, {
+      const response = await fetch(`/gesperf/api/projectType/delete?id=${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

@@ -228,7 +228,7 @@ export default function PermissionPage() {
   //Appel API pour mettre à jour la permission comme acceptée
   const handleAcceptPermission = async (permissionId) => {
     try {
-      const response = await fetch(`/api/headside/permissions/update/accorded/${permissionId}`, {
+      const response = await fetch(`/gesperf/api/headside/permissions/update/accorded/${permissionId}`, {
         method: "PUT",
         body: JSON.stringify({ status: "Accordé" }),
         headers: {
@@ -262,7 +262,7 @@ export default function PermissionPage() {
 
     try {
       setIsSubmitting(true);
-      const response = await fetch(`/api/headside/permissions/update/rejected/${permissionId}`, {
+      const response = await fetch(`/gesperf/api/headside/permissions/update/rejected/${permissionId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

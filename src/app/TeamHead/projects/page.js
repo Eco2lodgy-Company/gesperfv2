@@ -186,7 +186,7 @@ export default function ProjectsPage() {
 
     try {
       // Envoi de la requête PUT à l'endpoint
-      const response = await fetch(`/api/headside/projets/listes/modify/${id}`, {
+      const response = await fetch(`/gesperf/api/headside/projets/listes/modify/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

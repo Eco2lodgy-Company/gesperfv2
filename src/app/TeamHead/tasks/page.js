@@ -191,10 +191,10 @@ export default function TaskManagementPage() {
       try {
         setLoading(true);
         const [employeesRes, projectsRes, departementsRes, tasksRes] = await Promise.all([
-          fetch(`/api/headside/agents/${userId}`).then((res) => res.json()),
-          fetch(`/api/headside/projets/listes/${userId}`).then((res) => res.json()),
+          fetch(`/gesperf/api/headside/agents/${userId}`).then((res) => res.json()),
+          fetch(`/gesperf/api/headside/projets/listes/${userId}`).then((res) => res.json()),
           fetch('/gesperf/api/departement').then((res) => res.json()),
-          fetch(`/api/tasks/list/${userId}`).then((res) => res.json()),
+          fetch(`/gesperf/api/tasks/list/${userId}`).then((res) => res.json()),
         ]);
 
         setEmployees(employeesRes);
@@ -245,7 +245,7 @@ export default function TaskManagementPage() {
       let response;
 
       if (isEditing) {
-        response = await fetch(`/api/tache/update/${newTask.id}`, {
+        response = await fetch(`/gesperf/api/tache/update/${newTask.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newTask),
@@ -353,7 +353,7 @@ export default function TaskManagementPage() {
     try {
       setLoading(true);
       const userId = localStorage.getItem('userId');
-      const response = await fetch(`/api/tasks/list/${userId}`);
+      const response = await fetch(`/gesperf/api/tasks/list/${userId}`);
       if (!response.ok) throw new Error('Erreur lors du rafraîchissement des données');
       const data = await response.json();
       setTasks(data);

@@ -70,7 +70,7 @@ export default function TaskCalendar() {
     setRefreshing(true);
     
     try {
-      const response = await fetch(`/api/tache/${userId}`);
+      const response = await fetch(`/gesperf/api/tache/${userId}`);
       
       if (!response.ok) {
         throw new Error("Erreur lors de la récupération des tâches");

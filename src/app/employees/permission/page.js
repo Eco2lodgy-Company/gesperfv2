@@ -72,7 +72,7 @@ export default function PermissionPage() {
       const userId = localStorage.getItem("userId");
       if (!userId) return;
       
-      const response = await fetch(`/api/employees/permissions/${userId}`);
+      const response = await fetch(`/gesperf/api/employees/permissions/${userId}`);
       if (!response.ok) throw new Error("Erreur lors de la récupération des permissions");
       
       const data = await response.json();

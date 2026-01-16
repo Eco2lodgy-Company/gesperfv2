@@ -80,7 +80,7 @@ export default function AdminPermissionPage() {
 
     const handleAcceptPermission = async (permissionId) => {
         try {
-            const response = await fetch(`/api/headside/permissions/update/accorded/${permissionId}`, {
+            const response = await fetch(`/gesperf/api/headside/permissions/update/accorded/${permissionId}`, {
                 method: "PUT",
                 body: JSON.stringify({ status: "Accordé" }),
                 headers: { "Content-Type": "application/json" },
@@ -104,7 +104,7 @@ export default function AdminPermissionPage() {
 
         try {
             setIsSubmitting(true);
-            const response = await fetch(`/api/headside/permissions/update/rejected/${permissionId}`, {
+            const response = await fetch(`/gesperf/api/headside/permissions/update/rejected/${permissionId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -130,7 +130,7 @@ export default function AdminPermissionPage() {
         if (!deletePermissionId) return;
 
         try {
-            const response = await fetch(`/api/permission/${deletePermissionId}`, {
+            const response = await fetch(`/gesperf/api/permission/${deletePermissionId}`, {
                 method: 'DELETE'
             });
 

@@ -112,7 +112,7 @@ export default function ProfilePage() {
 
     const fetchUserData = async (userId) => {
         try {
-            const response = await fetch(`/api/profile/${userId}`);
+            const response = await fetch(`/gesperf/api/profile/${userId}`);
             if (!response.ok) {
                 throw new Error('Erreur lors de la récupération des informations du profil');
             }
@@ -133,7 +133,7 @@ export default function ProfilePage() {
 
     const fetchLastLogin = async (userId) => {
         try {
-            const response = await fetch(`/api/logs/${userId}`);
+            const response = await fetch(`/gesperf/api/logs/${userId}`);
             if (!response.ok) {
                 throw new Error('Erreur lors de la récupération des informations de connexion');
             }
@@ -149,12 +149,12 @@ export default function ProfilePage() {
 
         try {
             // Récupération des tâches terminées
-            const completedResponse = await fetch(`/api/userSide/tasks/done/${userId}`);
+            const completedResponse = await fetch(`/gesperf/api/userSide/tasks/done/${userId}`);
             // Fallback si l'API n'existe pas ou erreur
             const completedData = completedResponse.ok ? await completedResponse.json() : 0;
 
             // Récupération des tâches en cours
-            const ongoingResponse = await fetch(`/api/userSide/tasks/progress/${userId}`);
+            const ongoingResponse = await fetch(`/gesperf/api/userSide/tasks/progress/${userId}`);
             const ongoingData = ongoingResponse.ok ? await ongoingResponse.json() : 0;
 
             setStatistics({
@@ -232,7 +232,7 @@ export default function ProfilePage() {
         setSavingChanges(true);
 
         try {
-            const response = await fetch(`/api/profile/update/${userId}`, {
+            const response = await fetch(`/gesperf/api/profile/update/${userId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

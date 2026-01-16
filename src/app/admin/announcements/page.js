@@ -79,7 +79,7 @@ export default function AdminAnnouncementsPage() {
         if (!confirm("Voulez-vous vraiment supprimer cette annonce ?")) return;
 
         try {
-            await fetch(`/api/announcements/${id}`, { method: 'DELETE' });
+            await fetch(`/gesperf/api/announcements/${id}`, { method: 'DELETE' });
             toast.success("Annonce supprimée");
             fetchData();
         } catch (error) {

@@ -144,7 +144,7 @@ export default function TaskCalendar() {
 
     try {
       setRefreshing(true);
-      const response = await fetch(`/api/tache/${userId}`);
+      const response = await fetch(`/gesperf/api/tache/${userId}`);
       if (!response.ok) throw new Error('Erreur lors de la récupération des informations');
       const data = await response.json();
       setTasks(data);
@@ -214,7 +214,7 @@ export default function TaskCalendar() {
   // Marquer une tâche
   const handleStatusUpdate = async (taskId, status) => {
     try {
-      const response = await fetch(`/api/tache/update/${taskId}`, {
+      const response = await fetch(`/gesperf/api/tache/update/${taskId}`, {
         method: 'PUT',
         body: JSON.stringify({ status: status }),
         headers: {

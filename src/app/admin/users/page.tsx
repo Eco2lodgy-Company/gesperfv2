@@ -349,7 +349,7 @@ export default function UsersPage() {
   // Suppression d'un utilisateur
   const handleDeleteUser = async (userId: any) => {
     try {
-      const response = await fetch(`/api/users/delete`, {
+      const response = await fetch(`/gesperf/api/users/delete`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id_user: userId }),

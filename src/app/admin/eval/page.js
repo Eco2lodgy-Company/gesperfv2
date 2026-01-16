@@ -26,7 +26,7 @@ export default function PerformanceEvaluation() {
     const fetchData = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`/api/performance/stats?month=${selectedMonth}&year=${selectedYear}`);
+            const response = await fetch(`/gesperf/api/performance/stats?month=${selectedMonth}&year=${selectedYear}`);
             if (!response.ok) throw new Error('Erreur chargement données');
             const data = await response.json();
 

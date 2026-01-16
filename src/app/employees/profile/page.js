@@ -123,7 +123,7 @@ export default function ProfilePage() {
   // Récupérer les données de l'utilisateur
   const fetchUserData = async (userId) => {
     try {
-      const response = await fetch(`/api/profile/${userId}`);
+      const response = await fetch(`/gesperf/api/profile/${userId}`);
       if (!response.ok) {
         throw new Error('Erreur lors de la récupération des informations du profil');
       }
@@ -134,7 +134,7 @@ export default function ProfilePage() {
       let performanceScore = 0;
       let performanceDetails = null;
       try {
-        const perfResponse = await fetch(`/api/performance/stats/user/${userId}`);
+        const perfResponse = await fetch(`/gesperf/api/performance/stats/user/${userId}`);
         if (perfResponse.ok) {
           const perfData = await perfResponse.json();
           performanceScore = perfData.score || 0;
@@ -163,7 +163,7 @@ export default function ProfilePage() {
   // Récupérer la dernière connexion
   const fetchLastLogin = async (userId) => {
     try {
-      const response = await fetch(`/api/logs/${userId}`);
+      const response = await fetch(`/gesperf/api/logs/${userId}`);
       if (!response.ok) {
         throw new Error('Erreur lors de la récupération des informations de connexion');
       }
@@ -183,12 +183,12 @@ export default function ProfilePage() {
 
     try {
       // Récupération des tâches terminées
-      const completedResponse = await fetch(`/api/userSide/tasks/done/${userId}`);
+      const completedResponse = await fetch(`/gesperf/api/userSide/tasks/done/${userId}`);
       if (!completedResponse.ok) throw new Error('Erreur lors de la récupération des tâches terminées');
       const completedData = await completedResponse.json();
 
       // Récupération des tâches en cours
-      const ongoingResponse = await fetch(`/api/userSide/tasks/progress/${userId}`);
+      const ongoingResponse = await fetch(`/gesperf/api/userSide/tasks/progress/${userId}`);
       if (!ongoingResponse.ok) throw new Error('Erreur lors de la récupération des tâches en cours');
       const ongoingData = await ongoingResponse.json();
 
@@ -285,7 +285,7 @@ export default function ProfilePage() {
         return;
       }
 
-      const response = await fetch(`/api/profile/update/${userId}`, {
+      const response = await fetch(`/gesperf/api/profile/update/${userId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

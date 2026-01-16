@@ -328,7 +328,7 @@ export default function DepartementsPage() {
   // Supprimer un département
   const handleDeleteDepartement = async (id: string) => {
     try {
-      const response = await fetch(`/api/departement/delete`, {
+      const response = await fetch(`/gesperf/api/departement/delete`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
