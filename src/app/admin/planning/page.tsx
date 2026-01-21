@@ -530,15 +530,11 @@ const PlanningPage = () => {
 
     try {
       const isEdit = !!modalData.id_tache;
-      const endpoint = isEdit ? `/gesperf/api/tache/${modalData.id_tache}` : '/gesperf/api/tache/add';
+      const endpoint = isEdit ? `/gesperf/api/taches/${modalData.id_tache}` : '/gesperf/api/tache/add';
       const method = isEdit ? 'PUT' : 'POST';
 
-      console.log('**********************************');
-      console.log(endpoint);
-      console.log('**********************************');
-      console.log(method);
-      console.log('*****************5555555555*****************');
-      console.log(modalData);
+      console.log('Sending request to:', endpoint);
+
       // Construct the body to match the API's requirements
       const requestBody = {
         libelle: modalData.libelle,
@@ -550,10 +546,9 @@ const PlanningPage = () => {
         echeance: modalData.echeance,
         datedebut: modalData.datedebut,
         status: modalData.status,
+        motif: modalData.motif,
       };
 
-      console.log('*****************5555555555*****************');
-      console.log(requestBody);
       const response = await fetch(endpoint, {
         method,
         headers: {
