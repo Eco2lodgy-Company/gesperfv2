@@ -160,14 +160,14 @@ export default function LOGIN() {
       setTimeout(() => {
         switch (role) {
           case "admin":
-            router.push("/admin");
+            router.push("/gesperf/admin");
             break;
           case "resp":
           case "TeamHead":
-            router.push("/TeamHead");
+            router.push("/gesperf/TeamHead");
             break;
           default:
-            router.push("/employees");
+            router.push("/gesperf/employees");
             break;
         }
       }, 1500);

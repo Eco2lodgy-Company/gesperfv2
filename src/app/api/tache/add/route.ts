@@ -39,8 +39,14 @@ export async function POST(req: Request) {
       },
     });
 
-    // 📌 Succès : retour de la tâche créée
-    return NextResponse.json({ success: true, data: newTache }, { status: 201 });
+    // 📌 Succès : retour de la tâche créée avec mapping pour le frontend
+    return NextResponse.json({
+      success: true,
+      data: {
+        ...newTache,
+        id_tache: newTache.id // Map id to id_tache for frontend compatibility
+      }
+    }, { status: 201 });
   } catch (error: unknown) {
     console.error('Erreur lors de l’ajout de la tâche :', error);
 
