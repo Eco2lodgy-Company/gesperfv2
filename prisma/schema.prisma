@@ -164,6 +164,7 @@ model Announcement {
   id        Int      @id @default(autoincrement())
   content   String
   color     String   @default("#3b82f6")
+  imageUrl  String?  // URL de l'image (optionnel)
   active    Boolean  @default(true)
   startDate DateTime?
   endDate   DateTime?

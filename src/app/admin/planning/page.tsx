@@ -530,19 +530,23 @@ const PlanningPage = () => {
 
     try {
       const isEdit = !!modalData.id_tache;
-      const endpoint = isEdit ? `/gesperf/api/taches/${modalData.id_tache}` : '/gesperf/api/tache/add';
-      const method = isEdit ? 'PUT' : 'POST';
+      // FIX: Utiliser les endpoints singuliers (tache/add, tache/edit) robustes
+      const endpoint = isEdit ? '/gesperf/api/tache/edit' : '/gesperf/api/tache/add';
+      const method = isEdit ? 'PATCH' : 'POST';
 
       console.log('Sending request to:', endpoint);
 
-      // Construct the body to match the API's requirements
+      // FIX: Body hybride compatible Add (departement) et Edit (departementId + id)
       const requestBody = {
+        id: isEdit ? modalData.id_tache : undefined,
+        id_tache: isEdit ? modalData.id_tache : undefined,
         libelle: modalData.libelle,
         niveau: modalData.niveau,
-        id_user: modalData.id, // Map id to id_user as required by the API
+        id_user: modalData.id,
         id_projet: modalData.id_projet,
         priorite: modalData.priorite,
-        departement: modalData.departement,
+        departement: modalData.departement,   // Pour ADD
+        departementId: modalData.departement, // Pour EDIT
         echeance: modalData.echeance,
         datedebut: modalData.datedebut,
         status: modalData.status,
@@ -558,7 +562,8 @@ const PlanningPage = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Erreur lors de l'opération: ${response.statusText}`);
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error || `Erreur lors de l'opération: ${response.statusText}`);
       }
       fetchData();
 
@@ -579,8 +584,13 @@ const PlanningPage = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`/gesperf/api/taches/${modalData.id_tache}`, {
+      // FIX: Utiliser api/tache/delete avec body JSON (méthode validée)
+      const response = await fetch('/gesperf/api/tache/delete', {
         method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: modalData.id_tache }),
       });
 
       if (!response.ok) {
