@@ -7,14 +7,46 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     const tasks = await prisma.tache.findMany({
+      include: {
+        user: {
+          select: {
+            id: true,
+            nom_complet: true,
+            departementId: true,
+          },
+        },
+        projet: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        departement: {
+          select: {
+            id: true,
+            titre: true,
+          },
+        },
+      },
       orderBy: {
         datedebut: 'desc',
       },
     });
 
+    // Map les données pour correspondre aux champs attendus par le frontend
+    const formattedTasks = tasks.map(task => ({
+      ...task,
+      id_tache: task.id,
+      id_user: task.id_user,
+      nom_utilisateur: task.user?.nom_complet || 'Non assigné',
+      nom_projet: task.projet?.name || 'Sans projet',
+      nom_departement: task.departement?.titre || 'Sans département',
+      departementId: task.departementId,
+    }));
+
     return NextResponse.json({
       success: true,
-      data: tasks,
+      data: formattedTasks,
     });
   } catch (error: any) {
     console.error('Erreur lors de la récupération des tâches:', error);

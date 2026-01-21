@@ -51,7 +51,7 @@ export default function PermissionPage() {
   useEffect(() => {
     const userId = localStorage.getItem("userId");
     if (!userId) {
-      router.push("/login");
+      router.push('/gesperf/login');
       return;
     }
 

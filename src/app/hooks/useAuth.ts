@@ -91,7 +91,7 @@ export function useAuth(options: UseAuthOptions = {}) {
 
                     if (!allowedRoles.map(r => r.toLowerCase()).includes(role?.toLowerCase())) {
                         // Rôle non autorisé, rediriger vers la page de connexion
-                        router.push('/login');
+                        router.push('/gesperf/login');
                         return;
                     }
                 }

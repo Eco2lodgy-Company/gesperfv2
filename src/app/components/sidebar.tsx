@@ -121,7 +121,7 @@ export default function SIDEBAR() {
 
       // Utiliser setTimeout pour permettre à la notification de s'afficher avant la redirection
       setTimeout(() => {
-        window.location.href = '/login';
+        window.location.href = '/gesperf/login';
       }, 1000);
     } catch (error) {
       console.error(error);

@@ -128,7 +128,7 @@ export default function TaskCalendar() {
     if (typeof window !== 'undefined') {
       const userId = localStorage.getItem('userId');
       if (!userId) {
-        router.push('/login');
+        router.push('/gesperf/login');
       }
     }
   }, [router]);
@@ -138,7 +138,7 @@ export default function TaskCalendar() {
     const userId = localStorage.getItem('userId');
     if (!userId) {
       console.error('Aucun ID utilisateur trouvé');
-      router.push('/login');
+      router.push('/gesperf/login');
       return;
     }
 

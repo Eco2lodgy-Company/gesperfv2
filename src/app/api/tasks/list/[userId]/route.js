@@ -35,7 +35,15 @@ export async function GET(req, { params }) {
       orderBy: { datedebut: 'desc' },
     });
 
-    return NextResponse.json(taches, { status: 200 });
+    // Map les données pour correspondre aux champs attendus par le frontend
+    const formattedTaches = taches.map(tache => ({
+      ...tache,
+      nom_utilisateur: tache.user?.nom_complet || 'Non assigné',
+      nom_projet: tache.projet?.name || 'Sans projet',
+      nom_departement: tache.departement?.titre || 'Sans département',
+    }));
+
+    return NextResponse.json(formattedTaches, { status: 200 });
   } catch (err) {
     console.error('Erreur Prisma:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });

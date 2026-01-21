@@ -69,7 +69,7 @@ export default function RespSidebar() {
 
         // Redirection vers la page de connexion
         setTimeout(() => {
-          window.location.href = '/login';
+          window.location.href = '/gesperf/login';
         }, 800);
       } else {
         throw new Error('Erreur API');

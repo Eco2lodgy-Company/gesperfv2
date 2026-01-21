@@ -267,7 +267,7 @@ export default function ProfilePage() {
         localStorage.removeItem('userId');
         localStorage.removeItem('userRole');
         toast.success('Vous avez été déconnecté');
-        router.push('/login');
+        router.push('/gesperf/login');
     };
 
     // Affichage pendant le chargement

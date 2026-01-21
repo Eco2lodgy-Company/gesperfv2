@@ -23,7 +23,8 @@ export async function POST(request) {
         const filePath = path.join(uploadDir, filename);
         fs.writeFileSync(filePath, buffer);
 
-        return NextResponse.json({ url: `/uploads/${filename}` });
+        // Return URL with basePath for subpath deployment
+        return NextResponse.json({ url: `/gesperf/uploads/${filename}` });
     } catch (error) {
         console.error('Upload error:', error);
         return NextResponse.json({ error: 'Upload failed' }, { status: 500 });

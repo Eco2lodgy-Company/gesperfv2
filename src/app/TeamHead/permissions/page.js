@@ -86,7 +86,7 @@ export default function PermissionPage() {
       const userId = localStorage.getItem("userId");
 
       if (!userId) {
-        router.push("/login");
+        router.push('/gesperf/login');
       }
     }
   }, [router]);

@@ -11,7 +11,7 @@ export default function RedirectPage() {
     // Simule un petit délai avant la redirection 
     const timer = setTimeout(() => {
       setLoading(false);
-      router.push("/login"); 
+      router.push('/gesperf/login'); 
     }, 2000); 
 
     return () => clearTimeout(timer); // Nettoyage du timer si le composant est démonté

@@ -66,7 +66,7 @@ const WeeklyReports = () => {
   useEffect(() => {
     const userId = localStorage.getItem("userId");
     if (!userId) {
-      router.push("/login");
+      router.push('/gesperf/login');
       return;
     }
 

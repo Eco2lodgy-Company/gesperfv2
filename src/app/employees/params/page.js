@@ -79,7 +79,7 @@ export default function ProfilePage() {
 
         if (!userId) {
             setLoading(false);
-            router.push('/login');
+            router.push('/gesperf/login');
             return;
         }
 
@@ -276,16 +276,16 @@ export default function ProfilePage() {
 
             if (response.ok) {
                 // Forcer le rechargement pour que le middleware prenne effet
-                window.location.href = '/login';
+                window.location.href = '/gesperf/login';
             } else {
                 console.error("Erreur déconnexion:", response.statusText);
-                window.location.href = '/login';
+                window.location.href = '/gesperf/login';
             }
         } catch (error) {
             console.error("Erreur déconnexion:", error);
             localStorage.removeItem('userId');
             localStorage.removeItem('userRole');
-            window.location.href = '/login';
+            window.location.href = '/gesperf/login';
         }
     };
 

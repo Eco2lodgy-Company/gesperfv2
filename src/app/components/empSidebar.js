@@ -100,7 +100,7 @@ export default function EmpSidebar() {
 
         // Redirection forcée
         setTimeout(() => {
-          window.location.href = '/login';
+          window.location.href = '/gesperf/login';
         }, 800);
       } else {
         throw new Error('Erreur API');

@@ -106,7 +106,7 @@ export default function EmployeeDashboard() {
     if (!userId) {
       if (!authLoading) {
         toast.error('Session invalide. Veuillez vous reconnecter.');
-        router.push('/login');
+        router.push('/gesperf/login');
       }
       return;
     }
