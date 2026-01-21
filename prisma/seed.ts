@@ -70,10 +70,15 @@ async function main() {
 
   console.log(`✅ ${typeProjets.length} types de projets créés`);
 
-  // Hash du mot de passe UNIQUE pour tout le monde : Eco@2025
-  const hashedPassword = await bcrypt.hash('Eco@2025', 10);
+  // =========================================================================
+  // MOTS DE PASSE
+  // =========================================================================
+  const passwordEco = await bcrypt.hash('Eco@2025', 10);
+  const passwordStandard = await bcrypt.hash('password123', 10);
 
-  // 1. COMPTES VIP (Scénario Client)
+  // =========================================================================
+  // 1. COMPTES VIP (Accès direct Admin/TeamHead/Agent) - MDP : Eco@2025
+  // =========================================================================
   const adminVip = await prisma.user.create({
     data: {
       matricule: 'ADM_VIP',
@@ -85,7 +90,7 @@ async function main() {
       adresse: 'Siège Social',
       departementId: departements[0].id,
       poste: 'Administrateur',
-      password: hashedPassword,
+      password: passwordEco,
       role: 'admin',
       status: 'active',
     },
@@ -102,7 +107,7 @@ async function main() {
       adresse: 'Bureau Chef',
       departementId: departements[0].id,
       poste: 'Team Head',
-      password: hashedPassword,
+      password: passwordEco,
       role: 'TeamHead',
       status: 'active',
     },
@@ -119,115 +124,165 @@ async function main() {
       adresse: 'Terrain',
       departementId: departements[0].id,
       poste: 'Agent',
-      password: hashedPassword,
+      password: passwordEco,
       role: 'employee',
       status: 'active',
     },
   });
 
-  // 2. COMPTES PAR DÉFAUT (Standards)
-  const employees = await Promise.all([
-    prisma.user.create({
-      data: {
-        matricule: 'ADM001',
-        nom_complet: 'Admin System',
-        nationality: 'Française',
-        genre: 'M',
-        tel: '+33612345678',
-        mail: 'admin@planning.com',
-        adresse: 'Paris',
-        departementId: departements[0].id,
-        poste: 'Admin Sys',
-        password: hashedPassword,
-        role: 'admin',
-        status: 'active',
-      },
-    }),
-    prisma.user.create({
-      data: {
-        matricule: 'EMP001',
-        nom_complet: 'Marie Dupont',
-        nationality: 'Française',
-        genre: 'F',
-        tel: '+33645678901',
-        mail: 'marie.dupont@planning.com',
-        adresse: 'Paris',
-        departementId: departements[0].id,
-        poste: 'Développeur Full-Stack',
-        password: hashedPassword,
-        role: 'employee',
-        status: 'active',
-      },
-    }),
-    prisma.user.create({
-      data: {
-        matricule: 'EMP002',
-        nom_complet: 'Jean Lefebvre',
-        nationality: 'Française',
-        genre: 'M',
-        tel: '+33656789012',
-        mail: 'jean.lefebvre@planning.com',
-        adresse: 'Toulouse',
-        departementId: departements[0].id,
-        poste: 'Développeur Frontend',
-        password: hashedPassword,
-        role: 'employee',
-        status: 'active',
-      },
-    }),
-    prisma.user.create({
-      data: {
-        matricule: 'EMP003',
-        nom_complet: 'Claire Bernard',
-        nationality: 'Française',
-        genre: 'F',
-        tel: '+33667890123',
-        mail: 'claire.bernard@planning.com',
-        adresse: 'Bordeaux',
-        departementId: departements[1].id,
-        poste: 'Designer UX/UI',
-        password: hashedPassword,
-        role: 'employee',
-        status: 'active',
-      },
-    }),
-    prisma.user.create({
-      data: {
-        matricule: 'EMP004',
-        nom_complet: 'Thomas Petit',
-        nationality: 'Française',
-        genre: 'M',
-        tel: '+33678901234',
-        mail: 'thomas.petit@planning.com',
-        adresse: 'Nantes',
-        departementId: departements[0].id,
-        poste: 'Développeur Backend',
-        password: hashedPassword,
-        role: 'employee',
-        status: 'active',
-      },
-    }),
-    prisma.user.create({
-      data: {
-        matricule: 'EMP005',
-        nom_complet: 'Emma Rousseau',
-        nationality: 'Française',
-        genre: 'F',
-        tel: '+33689012345',
-        mail: 'emma.rousseau@planning.com',
-        adresse: 'Lille',
-        departementId: departements[2].id,
-        poste: 'Responsable Marketing',
-        password: hashedPassword,
-        role: 'employee',
-        status: 'active',
-      },
-    }),
-  ]);
+  // =========================================================================
+  // 2. COMPTES LISTE UTILISATEUR (Standards) - MDP : password123
+  // =========================================================================
 
-  console.log(`✅ ${employees.length + 3} utilisateurs créés (3 VIP + ${employees.length} Standards)`);
+  // ADM001 - Admin Principal
+  await prisma.user.create({
+    data: {
+      matricule: 'ADM001',
+      nom_complet: 'Admin Principal',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33612345678',
+      mail: 'admin@planning.com',
+      adresse: 'Paris',
+      departementId: departements[0].id, // Développement
+      poste: 'Administrateur Système',
+      password: passwordStandard,
+      role: 'admin',
+      status: 'active',
+    },
+  });
 
-  // Créer des projets
+  // TH001 - Sophie Martin
+  const sophie = await prisma.user.create({
+    data: {
+      matricule: 'TH001',
+      nom_complet: 'Sophie Martin',
+      nationality: 'Française',
+      genre: 'F',
+      tel: '+33623456789',
+      mail: 'sophie.martin@planning.com',
+      adresse: 'Lyon',
+      departementId: departements[0].id, // Développement
+      poste: 'Chef de Projet Dev',
+      password: passwordStandard,
+      role: 'TeamHead', // Fonctionnel pour Chef de Projet
+      status: 'active',
+    },
+  });
+
+  // TH002 - Pierre Dubois
+  await prisma.user.create({
+    data: {
+      matricule: 'TH002',
+      nom_complet: 'Pierre Dubois',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33634567890',
+      mail: 'pierre.dubois@planning.com',
+      adresse: 'Marseille',
+      departementId: departements[1].id, // Design
+      poste: 'Chef de Projet Design',
+      password: passwordStandard,
+      role: 'TeamHead', // Fonctionnel pour Chef de Projet
+      status: 'active',
+    },
+  });
+
+  // EMP001 - Marie Dupont
+  const marie = await prisma.user.create({
+    data: {
+      matricule: 'EMP001',
+      nom_complet: 'Marie Dupont',
+      nationality: 'Française',
+      genre: 'F',
+      tel: '+33645678901',
+      mail: 'marie.dupont@planning.com',
+      adresse: 'Paris',
+      departementId: departements[0].id, // Développement
+      poste: 'Développeur Full-Stack',
+      password: passwordStandard,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  // EMP004 - Thomas Petit
+  await prisma.user.create({
+    data: {
+      matricule: 'EMP004',
+      nom_complet: 'Thomas Petit',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33678901234',
+      mail: 'thomas.petit@planning.com',
+      adresse: 'Nantes',
+      departementId: departements[0].id, // Développement
+      poste: 'Développeur Backend',
+      password: passwordStandard,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  // EMP005 - Emma Rousseau (Marketing)
+  await prisma.user.create({
+    data: {
+      matricule: 'EMP005',
+      nom_complet: 'Emma Rousseau',
+      nationality: 'Française',
+      genre: 'F',
+      tel: '+33689012345',
+      mail: 'emma.rousseau@planning.com',
+      adresse: 'Lille',
+      departementId: departements[2].id, // Marketing (index 2 dans departements)
+      poste: 'Responsable Marketing',
+      password: passwordStandard,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  // EMP002 - Jean Lefebvre
+  await prisma.user.create({
+    data: {
+      matricule: 'EMP002',
+      nom_complet: 'Jean Lefebvre',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33656789012',
+      mail: 'jean.lefebvre@planning.com',
+      adresse: 'Toulouse',
+      departementId: departements[0].id, // Développement
+      poste: 'Développeur Frontend',
+      password: passwordStandard,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  // EMP003 - Claire Bernard (Design)
+  await prisma.user.create({
+    data: {
+      matricule: 'EMP003',
+      nom_complet: 'Claire Bernard',
+      nationality: 'Française',
+      genre: 'F',
+      tel: '+33667890123',
+      mail: 'claire.bernard@planning.com',
+      adresse: 'Bordeaux',
+      departementId: departements[1].id, // Design (index 1)
+      poste: 'Designer UX/UI',
+      password: passwordStandard,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  console.log('✅ Tous les utilisateurs standards ont été créés.');
+
+  // =========================================================================
+  // DONNÉES DE DÉMO (Projets, Tâches)
+  // =========================================================================
   const projets = await Promise.all([
     prisma.projet.create({
       data: {
@@ -236,7 +291,7 @@ async function main() {
         departementId: departements[0].id,
         partenaire: 'Client A',
         echeance: 90,
-        chefId: teamHeadVip.id,
+        chefId: sophie.id, // Sophie Martin
         status: 'in progress',
       },
     }),
@@ -247,57 +302,40 @@ async function main() {
         departementId: departements[0].id,
         partenaire: 'Client B',
         echeance: 120,
-        chefId: teamHeadVip.id,
+        chefId: sophie.id,
         status: 'in progress',
-      },
-    }),
-    prisma.projet.create({
-      data: {
-        name: 'Redesign Interface Admin',
-        typeId: typeProjets[0].id,
-        departementId: departements[1].id,
-        partenaire: 'Interne',
-        echeance: 60,
-        chefId: teamHeadVip.id,
-        status: 'pending',
       },
     }),
   ]);
 
-  console.log(`✅ ${projets.length} projets créés`);
-
-  // Créer des tâches
-  // Utilisons les comptes créés
-  const taches = await Promise.all([
+  await Promise.all([
     prisma.tache.create({
       data: {
-        libelle: 'Analyse des besoins',
+        libelle: 'Maquette Homepage',
         niveau: 1,
         priorite: 3,
-        id_user: employees[1].id, // Marie Dupont
+        id_user: marie.id, // Marie Dupont
         id_projet: projets[0].id,
         departementId: departements[0].id,
         echeance: 7,
-        datedebut: new Date('2026-01-01'),
-        status: 'done',
+        datedebut: new Date(),
+        status: 'pending',
       },
     }),
     prisma.tache.create({
       data: {
-        libelle: 'Tâche pour Agent VIP',
-        niveau: 1,
+        libelle: 'API Login',
+        niveau: 2,
         priorite: 3,
-        id_user: agentVip.id,
-        id_projet: projets[0].id,
+        id_user: marie.id,
+        id_projet: projets[1].id,
         departementId: departements[0].id,
         echeance: 5,
-        datedebut: new Date('2026-01-22'),
+        datedebut: new Date(),
         status: 'in progress',
       },
     }),
   ]);
-
-  console.log(`✅ ${taches.length} tâches créées`);
 
   console.log('\n🎉 Seed terminé avec succès !');
 }
