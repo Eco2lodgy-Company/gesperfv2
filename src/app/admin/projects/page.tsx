@@ -431,11 +431,13 @@ export default function Projects() {
 
               <div>
                 <label className='block text-sm font-medium text-gray-700 mb-1'>
-                  Date d'échéance
+                  Échéance (en jours)
                 </label>
                 <input
                   type='number'
                   required
+                  min='1'
+                  placeholder='Ex: 30'
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={newProject.echeance}
                   onChange={(e) => setNewProject({ ...newProject, echeance: e.target.value })}
@@ -581,11 +583,13 @@ export default function Projects() {
 
               <div>
                 <label className='block text-sm font-medium text-gray-700 mb-1'>
-                  Date d'échéance
+                  Échéance (en jours)
                 </label>
                 <input
                   type='number'
                   required
+                  min='1'
+                  placeholder='Ex: 30'
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={editingProject.echeance}
                   onChange={(e) =>
