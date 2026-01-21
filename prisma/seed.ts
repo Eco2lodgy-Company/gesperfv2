@@ -208,7 +208,62 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ ${employees.length + 3} utilisateurs créés (1 admin, 2 team heads, ${employees.length} employés)`);
+  // Hash du mot de passe 'Eco@2025' pour les comptes spécifiques
+  const hashedEcoPass = await bcrypt.hash('Eco@2025', 10);
+
+  // Création des comptes spécifiques demandés
+  await prisma.user.create({
+    data: {
+      matricule: 'ADM_SPEC',
+      nom_complet: 'Admin Spécifique',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33600000001',
+      mail: 'admin@gmail.com',
+      adresse: 'Siège Social',
+      departementId: departements[0].id,
+      poste: 'Administrateur',
+      password: hashedEcoPass,
+      role: 'admin',
+      status: 'active',
+    },
+  });
+
+  const specificTeamHead = await prisma.user.create({
+    data: {
+      matricule: 'TH_SPEC',
+      nom_complet: 'Chef Équipe Spécifique',
+      nationality: 'Française',
+      genre: 'F',
+      tel: '+33600000002',
+      mail: 'teamhead@gmail.com',
+      adresse: 'Bureau Chef',
+      departementId: departements[0].id,
+      poste: 'Team Head',
+      password: hashedEcoPass,
+      role: 'TeamHead',
+      status: 'active',
+    },
+  });
+
+  const specificAgent = await prisma.user.create({
+    data: {
+      matricule: 'AGT_SPEC',
+      nom_complet: 'Agent Spécifique',
+      nationality: 'Française',
+      genre: 'M',
+      tel: '+33600000003',
+      mail: 'agent@gmail.com',
+      adresse: 'Bureau Agent',
+      departementId: departements[0].id,
+      poste: 'Agent',
+      password: hashedEcoPass,
+      role: 'employee',
+      status: 'active',
+    },
+  });
+
+  console.log(`✅ ${employees.length + 3 + 3} utilisateurs créés (dont les 3 comptes spécifiques)`);
 
   // Créer des projets
   const projets = await Promise.all([
