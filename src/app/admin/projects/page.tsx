@@ -297,10 +297,10 @@ export default function Projects() {
                   className={`bg-white rounded-lg shadow-md p-6 relative group border-l-4 ${getStatusClass(project.status)}`}
                 >
                   <div className='absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2'>
-                    <button onClick={() => openEditModal(project)}>
+                    <button onClick={() => openEditModal(project)} aria-label="Modifier le projet">
                       <Pencil className='w-5 h-5 text-gray-400 hover:text-blue-500' />
                     </button>
-                    <button onClick={() => handleDeleteProject(project.id_projet)}>
+                    <button onClick={() => handleDeleteProject(project.id_projet)} aria-label="Supprimer le projet">
                       <X className='w-5 h-5 text-gray-400 hover:text-red-500' />
                     </button>
                   </div>
@@ -340,7 +340,7 @@ export default function Projects() {
           <div className='bg-white rounded-lg shadow-xl p-6 w-full max-w-md'>
             <div className='flex justify-between items-center mb-4'>
               <h2 className='text-xl font-bold text-gray-800'>Nouveau Projet</h2>
-              <button onClick={() => setIsPopoverOpen(false)}>
+              <button onClick={() => setIsPopoverOpen(false)} aria-label="Fermer">
                 <X className='w-6 h-6 text-gray-400 hover:text-gray-600' />
               </button>
             </div>
@@ -356,6 +356,8 @@ export default function Projects() {
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={newProject.project_name}
                   onChange={(e) => setNewProject({ ...newProject, project_name: e.target.value })}
+                  aria-label="Nom du projet"
+                  placeholder="Nom du projet"
                 />
               </div>
 
@@ -370,6 +372,7 @@ export default function Projects() {
                   onChange={(e) =>
                     setNewProject({ ...newProject, project_type: Number(e.target.value) })
                   }
+                  aria-label="Type de projet"
                 >
                   <option value=''>Sélectionnez un type de projet</option>
                   {projectTypes.map((type: any) => (
@@ -387,6 +390,7 @@ export default function Projects() {
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={newProject.departement}
                   onChange={(e) => setNewProject({ ...newProject, departement: e.target.value })}
+                  aria-label="Département"
                 >
                   <option value=''>Sélectionnez un departement</option>
                   {Departement.map((dep: any) => (
@@ -405,6 +409,8 @@ export default function Projects() {
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={newProject.partenaire}
                   onChange={(e) => setNewProject({ ...newProject, partenaire: e.target.value })}
+                  aria-label="Partenaire"
+                  placeholder="Partenaire"
                 />
               </div>
 
@@ -419,6 +425,7 @@ export default function Projects() {
                   onChange={(e) =>
                     setNewProject({ ...newProject, chef_projet: Number(e.target.value) })
                   }
+                  aria-label="Chef de projet"
                 >
                   <option value=''>Sélectionnez un chef de projet</option>
                   {users.map((user: any) => (
@@ -456,6 +463,7 @@ export default function Projects() {
                       status: e.target.value as 'done' | 'in progress' | 'pending',
                     })
                   }
+                  aria-label="Statut"
                 >
                   <option value='pending'>Pending</option>
                   <option value='in progress'>In Progress</option>
@@ -489,7 +497,7 @@ export default function Projects() {
           <div className='bg-white rounded-lg shadow-xl p-6 w-full max-w-md'>
             <div className='flex justify-between items-center mb-4'>
               <h2 className='text-xl font-bold text-gray-800'>Modifier le Projet</h2>
-              <button onClick={() => setIsEditModalOpen(false)}>
+              <button onClick={() => setIsEditModalOpen(false)} aria-label="Fermer">
                 <X className='w-6 h-6 text-gray-400 hover:text-gray-600' />
               </button>
             </div>
@@ -507,6 +515,8 @@ export default function Projects() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, project_name: e.target.value })
                   }
+                  aria-label="Nom du projet"
+                  placeholder="Nom du projet"
                 />
               </div>
 
@@ -521,6 +531,7 @@ export default function Projects() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, project_type: Number(e.target.value) })
                   }
+                  aria-label="Type de projet"
                 >
                   {projectTypes.map((type: any) => (
                     <option key={type.id} value={type.id}>
@@ -539,6 +550,7 @@ export default function Projects() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, departement: e.target.value })
                   }
+                  aria-label="Département"
                 >
                   {Departement.map((dep: any) => (
                     <option key={dep.id} value={dep.id}>
@@ -558,6 +570,8 @@ export default function Projects() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, partenaire: e.target.value })
                   }
+                  aria-label="Partenaire"
+                  placeholder="Partenaire"
                 />
               </div>
 
@@ -572,6 +586,7 @@ export default function Projects() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, chef_projet: Number(e.target.value) })
                   }
+                  aria-label="Chef de projet"
                 >
                   {users.map((user) => (
                     <option key={user.id} value={user.id}>
@@ -605,6 +620,7 @@ export default function Projects() {
                   className='w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700'
                   value={editingProject.status}
                   onChange={(e) => setEditingProject({ ...editingProject, status: e.target.value })}
+                  aria-label="Statut"
                 >
                   <option value='pending'>En attente</option>
                   <option value='in progress'>En cours</option>

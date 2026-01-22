@@ -870,6 +870,7 @@ const PlanningPage = () => {
               <button
                 onClick={() => changeWeek(-1)}
                 className='h-9 w-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50'
+                aria-label="Semaine précédente"
               >
                 <ChevronLeft className='h-4 w-4 text-blue-800' />
               </button>
@@ -883,6 +884,7 @@ const PlanningPage = () => {
               <button
                 onClick={() => changeWeek(1)}
                 className='h-9 w-9 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50'
+                aria-label="Semaine suivante"
               >
                 <ChevronRight className='h-4 w-4 text-amber-700' />
               </button>
@@ -895,6 +897,7 @@ const PlanningPage = () => {
                   value={selectedMonth.toString()}
                   onChange={(e) => handleMonthChange(e.target.value)}
                   className='h-9 rounded border border-gray-300 text-sm'
+                  aria-label="Sélectionner le mois"
                 >
                   {months.map((month) => (
                     <option key={month.value} value={month.value}>
@@ -910,6 +913,7 @@ const PlanningPage = () => {
                   value={selectedYear.toString()}
                   onChange={(e) => handleYearChange(e.target.value)}
                   className='h-9 rounded border border-gray-300 text-sm'
+                  aria-label="Sélectionner l'année"
                 >
                   {years.map((year) => (
                     <option key={year} value={year.toString()}>
@@ -1227,6 +1231,7 @@ const PlanningPage = () => {
               <button
                 onClick={() => setShowModal(false)}
                 className='text-gray-400 hover:text-gray-500'
+                aria-label="Fermer"
               >
                 <X className='h-5 w-5' />
               </button>
