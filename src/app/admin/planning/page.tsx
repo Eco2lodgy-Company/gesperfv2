@@ -388,59 +388,24 @@ const PlanningPage = () => {
           console.error('Erreur fetch projets:', projetsError);
         }
 
-        // FOCUS SUR LES TÂCHES
-        debugInfo += '\n--- TENTATIVE DE RÉCUPÉRATION DES TÂCHES ---\n';
+        // 3. RECUPERATION DES TACHES
         try {
-          const tachesResponse = await fetch('/gesperf/api/taches');
-          debugInfo += `Statut de réponse tâches: ${tachesResponse.status}\n`;
-
-          if (!tachesResponse.ok) {
-            debugInfo += `Erreur HTTP tâches: ${tachesResponse.statusText}\n`;
-            throw new Error(`Erreur HTTP tâches: ${tachesResponse.status}`);
-          }
-
-          const tachesText = await tachesResponse.text();
-          debugInfo += `Réponse brute tâches: ${tachesText.substring(0, 100)}...\n`;
-
-          try {
-            // Conversion en JSON après avoir vérifié le texte brut
-            const tachesData = JSON.parse(tachesText);
-            debugInfo += `Structure tachesData: ${typeof tachesData}\n`;
-
-            // Traitement robuste des données
-            if (tachesData && typeof tachesData === 'object') {
-              if (Array.isArray(tachesData.data)) {
-                setTaches(tachesData.data);
-                debugInfo += `Tâches récupérées: ${tachesData.data.length}\n`;
-              } else if (Array.isArray(tachesData)) {
-                setTaches(tachesData);
-                debugInfo += `Tâches récupérées (tableau direct): ${tachesData.length}\n`;
-              } else {
-                debugInfo += `Format tachesData inattendu\n`;
-                console.warn('Structure de données tâches inattendue:', tachesData);
-                setTaches([]);
-              }
-            } else {
-              debugInfo += `tachesData n'est pas un objet\n`;
-              setTaches([]);
+          const response = await fetch('/gesperf/api/tache');
+          if (response.ok) {
+            const result = await response.json();
+            const data = result.data || result;
+            if (Array.isArray(data)) {
+              setTaches(data);
             }
-          } catch (jsonError: any) {
-            debugInfo += `Erreur parsing JSON tâches: ${jsonError.message}\n`;
-            console.error('Erreur parsing JSON tâches:', jsonError);
           }
-        } catch (tachesError: any) {
-          debugInfo += `Erreur fetch tâches: ${tachesError.message}\n`;
-          console.error('Erreur fetch tâches:', tachesError);
+        } catch (err) {
+          console.error('Erreur tâches:', err);
         }
       } catch (mainError) {
         console.error('Erreur générale:', mainError);
-        setError(
-          `Une erreur s'est produite: ${mainError instanceof Error ? mainError.message : 'Erreur inconnue'}`
-        );
-        debugInfo += `\nErreur générale: ${JSON.stringify(mainError)}\n`;
+        setError(`Une erreur s'est produite lors du chargement des données`);
       } finally {
         setIsLoading(false);
-        setDebug(debugInfo);
       }
     };
 
@@ -544,13 +509,13 @@ const PlanningPage = () => {
         id: isEdit ? modalData.id_tache : undefined,
         id_tache: isEdit ? modalData.id_tache : undefined,
         libelle: modalData.libelle,
-        niveau: modalData.niveau,
-        id_user: modalData.id,
-        id_projet: modalData.id_projet,
-        priorite: modalData.priorite,
-        departement: modalData.departement,   // Pour ADD
-        departementId: modalData.departement, // Pour EDIT
-        echeance: modalData.echeance,
+        niveau: Number(modalData.niveau),
+        id_user: Number(modalData.id),
+        id_projet: modalData.id_projet && Number(modalData.id_projet) !== 0 ? Number(modalData.id_projet) : undefined,
+        priorite: Number(modalData.priorite),
+        departement: modalData.departement,
+        departementId: Number(modalData.departement),
+        echeance: Number(modalData.echeance),
         datedebut: modalData.datedebut,
         status: modalData.status,
         motif: modalData.motif,
@@ -1318,7 +1283,7 @@ const PlanningPage = () => {
                     required
                     className='w-full rounded-md border border-gray-300 px-3 py-2 text-sm'
                   >
-                    <option value=''>Sélectionner un projet</option>
+                    <option value=''>-- Sélectionner un projet --</option>
                     {projets.map((projet) => (
                       <option key={projet.id} value={projet.id}>
                         {projet.name}
@@ -1443,7 +1408,7 @@ const PlanningPage = () => {
                   <button
                     onClick={handleSaveTask}
                     className='px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700'
-                    disabled={isSubmitting || !modalData.libelle || !modalData.datedebut}
+                    disabled={isSubmitting || !modalData.libelle || !modalData.datedebut || !modalData.id_projet}
                   >
                     {isSubmitting
                       ? 'Enregistrement...'

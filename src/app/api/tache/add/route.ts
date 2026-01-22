@@ -17,9 +17,13 @@ export async function POST(req: Request) {
     } = body;
 
     // 📌 Validation des types pour les ID numériques
-    if (isNaN(Number(id_user)) || isNaN(Number(id_projet)) || isNaN(Number(departement))) {
+    const userId = Number(id_user);
+    const projectId = Number(id_projet);
+    const deptId = Number(departement);
+
+    if (isNaN(userId) || isNaN(projectId) || isNaN(deptId) || projectId === 0) {
       return NextResponse.json(
-        { error: 'Les identifiants doivent être des nombres valides' },
+        { error: 'Les identifiants utilisateur, projet et département sont obligatoires et doivent être valides' },
         { status: 400 }
       );
     }
@@ -29,13 +33,13 @@ export async function POST(req: Request) {
       data: {
         libelle,
         niveau: Number(niveau),
-        id_user: Number(id_user), // Conversion en entier
-        id_projet: Number(id_projet), // Conversion en entier
-        priorite: Number(priorite), // Conversion en entier
-        departementId: Number(departement), // Champ optionnel
-        echeance: Number(echeance), // Conversion en Date
-        datedebut: new Date(datedebut), // Conversion en Date
-        status: status ?? 'En cours', // Valeur par défaut
+        id_user: userId,
+        id_projet: projectId,
+        priorite: Number(priorite),
+        departementId: deptId,
+        echeance: Number(echeance),
+        datedebut: new Date(datedebut),
+        status: status ?? 'En cours',
       },
     });
 

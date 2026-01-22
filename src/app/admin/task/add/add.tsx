@@ -26,7 +26,7 @@ interface Task {
 }
 
 interface User {
-  id_user: number;
+  id: number;
   nom_complet: string;
 }
 
@@ -179,12 +179,12 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
             <div>
               <label className='block text-sm font-medium text-gray-700 mb-2'>Projet</label>
               <select
-                value={newTask.id_projet ||0}
+                value={newTask.id_projet || 0}
                 onChange={(e) => setNewTask({ ...newTask, id_projet: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg text-black'
-                required
+                aria-label="Sélectionner un projet"
               >
-                <option value={0}>Choisissez le projet</option>
+                <option value=''>Choisissez le projet</option>
                 {projects.map((pro) => (
                   <option key={pro.id} value={pro.id}>
                     {pro.name}
@@ -252,13 +252,14 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
               </select>
             </div>
 
-            {/* Utilisateur */}
             <div>
               <label className='block text-sm font-medium text-gray-700 mb-2'>Utilisateur</label>
               <select
                 value={newTask.id_user || ''}
                 onChange={(e) => setNewTask({ ...newTask, id_user: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Sélectionner un utilisateur"
+                required
               >
                 <option value=''>Sélectionnez un utilisateur</option>
                 {users.map((user) => (
