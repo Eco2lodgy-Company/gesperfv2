@@ -156,6 +156,8 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.libelle}
                 onChange={(e) => setNewTask({ ...newTask, libelle: e.target.value })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Libellé de la tâche"
+                placeholder="Ex: Rédaction de rapport"
                 required
               />
             </div>
@@ -167,6 +169,7 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.niveau}
                 onChange={(e) => setNewTask({ ...newTask, niveau: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Niveau de difficulté"
                 required
               >
                 <option value={1}>Facile</option>
@@ -203,6 +206,8 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.echeance}
                 onChange={(e) => setNewTask({ ...newTask, echeance: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Échéance en jours"
+                placeholder="Ex: 5"
                 required
               />
             </div>
@@ -215,6 +220,7 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.datedebut}
                 onChange={(e) => setNewTask({ ...newTask, datedebut: e.target.value })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Date de début"
                 required
               />
             </div>
@@ -226,6 +232,7 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.departement || 0}
                 onChange={(e) => setNewTask({ ...newTask, departement: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Département"
                 required
               >
                 <option value={0}>Choisissez le département</option>
@@ -244,6 +251,7 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
                 value={newTask.priorite}
                 onChange={(e) => setNewTask({ ...newTask, priorite: Number(e.target.value) })}
                 className='w-full p-2 border rounded-lg'
+                aria-label="Priorité de la tâche"
                 required
               >
                 <option value={1}>Basse</option>
