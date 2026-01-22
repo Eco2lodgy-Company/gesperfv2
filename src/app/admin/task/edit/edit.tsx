@@ -127,6 +127,9 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.libelle}
                                 onChange={(e) => setEditedTask({ ...editedTask, libelle: e.target.value })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Libellé de la tâche"
+                                title="Libellé de la tâche"
+                                placeholder="Entrez le libellé"
                                 required
                             />
                         </div>
@@ -137,6 +140,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.niveau}
                                 onChange={(e) => setEditedTask({ ...editedTask, niveau: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Niveau de difficulté"
+                                title="Niveau de difficulté"
                                 required
                             >
                                 <option value={1}>Facile</option>
@@ -151,6 +156,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.id_projet}
                                 onChange={(e) => setEditedTask({ ...editedTask, id_projet: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Projet"
+                                title="Projet"
                                 required
                             >
                                 <option value={0}>Choisissez le projet</option>
@@ -169,6 +176,9 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.echeance}
                                 onChange={(e) => setEditedTask({ ...editedTask, echeance: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Échéance en jours"
+                                title="Échéance en jours"
+                                placeholder="Ex: 5"
                                 required
                             />
                         </div>
@@ -180,6 +190,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.datedebut ? new Date(editedTask.datedebut).toISOString().split('T')[0] : ''}
                                 onChange={(e) => setEditedTask({ ...editedTask, datedebut: e.target.value })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Date de début"
+                                title="Date de début"
                                 required
                             />
                         </div>
@@ -190,6 +202,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.departementId}
                                 onChange={(e) => setEditedTask({ ...editedTask, departementId: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Département"
+                                title="Département"
                                 required
                             >
                                 <option value={0}>Choisissez le département</option>
@@ -207,6 +221,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.priorite}
                                 onChange={(e) => setEditedTask({ ...editedTask, priorite: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Priorité"
+                                title="Priorité"
                                 required
                             >
                                 <option value={1}>Basse</option>
@@ -221,6 +237,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.id_user}
                                 onChange={(e) => setEditedTask({ ...editedTask, id_user: Number(e.target.value) })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Utilisateur"
+                                title="Utilisateur"
                                 required
                             >
                                 <option value={0}>Choisissez un utilisateur</option>
@@ -238,6 +256,8 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
                                 value={editedTask.status}
                                 onChange={(e) => setEditedTask({ ...editedTask, status: e.target.value })}
                                 className='w-full p-2 border rounded-lg'
+                                aria-label="Statut"
+                                title="Statut"
                                 required
                             >
                                 <option value="pending">En attente</option>
