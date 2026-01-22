@@ -41,7 +41,8 @@ interface User {
   id: number;
   matricule?: string;
   nom_complet: string;
-  departement: string;
+  departementId?: number; // Added to match usage
+  departement?: { titre: string } | string | any; // Flexible to handle both object (from prisma include) or string if mapped
   poste?: string;
   tel?: string;
   mail?: string;
@@ -51,16 +52,16 @@ interface User {
 
 // Interface pour les objets Projet
 interface Projet {
-  id_projet: number;
-  project_name: string;
-  project_type?: string;
+  id: number; // Corrected from id_projet
+  name: string; // Corrected from project_name
+  type?: { type: string } | string; // Handle relation or flat value
   partenaire?: string;
   echeance?: number;
-  chef_projet?: number;
+  chefId?: number; // Corrected from chef_projet
   status?: string;
 }
 
-// Interface pour les objets Projet
+// Interface pour les objets Departement
 interface Departement {
   id: number;
   titre: string;
@@ -68,12 +69,14 @@ interface Departement {
 
 // Interface pour les objets Tache
 interface Tache {
-  id_tache: number;
+  id_tache?: number; // Optional as it might be 'id' in some contexts
+  id?: number;       // Standard ID
   libelle: string;
   niveau: number;
-  id: number;
+  id_user: number;   // Added as it is required
   id_projet?: number;
-  departement: string;
+  departementId?: number; // Added
+  departement?: any; // Flexible
   echeance: number;
   priorite: number;
   datedebut: string;
@@ -376,11 +379,11 @@ const PlanningPage = () => {
               debugInfo += `projetsData n'est pas un objet\n`;
               setProjets([]);
             }
-          } catch (jsonError) {
+          } catch (jsonError: any) {
             debugInfo += `Erreur parsing JSON projets: ${jsonError.message}\n`;
             console.error('Erreur parsing JSON projets:', jsonError);
           }
-        } catch (projetsError) {
+        } catch (projetsError: any) {
           debugInfo += `Erreur fetch projets: ${projetsError.message}\n`;
           console.error('Erreur fetch projets:', projetsError);
         }
@@ -421,11 +424,11 @@ const PlanningPage = () => {
               debugInfo += `tachesData n'est pas un objet\n`;
               setTaches([]);
             }
-          } catch (jsonError) {
+          } catch (jsonError: any) {
             debugInfo += `Erreur parsing JSON tâches: ${jsonError.message}\n`;
             console.error('Erreur parsing JSON tâches:', jsonError);
           }
-        } catch (tachesError) {
+        } catch (tachesError: any) {
           debugInfo += `Erreur fetch tâches: ${tachesError.message}\n`;
           console.error('Erreur fetch tâches:', tachesError);
         }
