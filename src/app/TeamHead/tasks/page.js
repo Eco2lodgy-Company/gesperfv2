@@ -251,7 +251,7 @@ export default function TaskManagementPage() {
           body: JSON.stringify(newTask),
         });
       } else {
-        response = await fetch('/gesperf/api/tache/add/', {
+        response = await fetch('/gesperf/api/tache/add', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newTask),
