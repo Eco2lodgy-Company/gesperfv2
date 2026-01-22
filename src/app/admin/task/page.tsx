@@ -219,6 +219,8 @@ function TaskManagementPage() {
                   className='w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-gray-900'
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
+                  aria-label="Filtrer par statut"
+                  title="Filtrer par statut"
                 >
                   <option value='all'>Tous les statuts</option>
                   <option value='pending'>En attente</option>
@@ -232,6 +234,8 @@ function TaskManagementPage() {
                   className='w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 text-gray-900'
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value)}
+                  aria-label="Filtrer par priorité"
+                  title="Filtrer par priorité"
                 >
                   <option value='all'>Toutes les priorités</option>
                   <option value='1'>Basse</option>
