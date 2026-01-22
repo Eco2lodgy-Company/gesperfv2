@@ -70,25 +70,37 @@ export default function AjouterTache({ isOpen, onClose, onTaskAdded }: AjouterTa
     setter: React.Dispatch<React.SetStateAction<any[]>>
   ) => {
     try {
+      console.log(`Fetching from: ${endpoint}`);
       const response = await fetch(endpoint);
-      const result = await response.json();
 
-      if (response.ok) {
+      if (!response.ok) {
+        const text = await response.text();
+        console.error(`Fetch failed for ${endpoint}: ${response.status} ${response.statusText}`, text.substring(0, 100));
+        toast.error(`Erreur ${response.status}: ${endpoint}`);
+        return;
+      }
+
+      const contentType = response.headers.get("content-type");
+      if (contentType && contentType.indexOf("application/json") !== -1) {
+        const result = await response.json();
         setter(result.data || result);
       } else {
-        toast.error(`Erreur lors de la récupération des données: ${result.message}`);
+        const text = await response.text();
+        console.error(`Response for ${endpoint} is not JSON:`, text.substring(0, 100));
+        toast.error(`Format invalide pour ${endpoint}`);
       }
     } catch (error) {
-      toast.error('Erreur réseau lors de la récupération des données');
-      console.error(error);
+      console.error(`Erreur réseau pour ${endpoint}:`, error);
+      toast.error(`Erreur réseau: ${endpoint}`);
     }
   };
 
   // Fetch all necessary data on component mount
   useEffect(() => {
-    fetchData('/gesperf/api/users', setUsers);
-    fetchData('/gesperf/api/projects', setProjects);
-    fetchData('/gesperf/api/departement', setDepartments);
+    const timestamp = Date.now();
+    fetchData(`/gesperf/api/users?t=${timestamp}`, setUsers);
+    fetchData(`/gesperf/api/projects?t=${timestamp}`, setProjects);
+    fetchData(`/gesperf/api/departement?t=${timestamp}`, setDepartments);
   }, []);
 
   // Handle Task Submission

@@ -62,12 +62,20 @@ function TaskManagementPage() {
     setLoading(true);
     try {
       const response = await fetch('/gesperf/api/tache');
+      if (!response.ok) {
+        console.error(`Erreur ${response.status} lors du chargement des tâches`);
+        setTasks([]);
+        return;
+      }
+
       const data = await response.json();
-      const fetchedTasks = Array.isArray(data.data) ? data.data : [];
+      // Handle both { data: [...] } and direct [...] formats
+      const fetchedTasks = Array.isArray(data.data) ? data.data : (Array.isArray(data) ? data : []);
       setTasks(fetchedTasks);
       setFilteredTasks(fetchedTasks);
     } catch (error) {
       console.error('Erreur lors du chargement des tâches:', error);
+      toast.error('Erreur réseau lors du chargement des tâches');
     } finally {
       setLoading(false);
     }

@@ -61,19 +61,23 @@ export default function ModifierTache({ isOpen, onClose, onTaskUpdated, task }: 
     ) => {
         try {
             const response = await fetch(endpoint);
-            const result = await response.json();
-            if (response.ok) {
-                setter(result.data || result);
+            if (!response.ok) {
+                console.error(`Fetch failed for ${endpoint}: ${response.status}`);
+                return;
             }
+            const result = await response.json();
+            // Handle new standardized format: { success: true, data: [...] }
+            setter(result.data || result);
         } catch (error) {
-            console.error(error);
+            console.error(`Error fetching ${endpoint}:`, error);
         }
     };
 
     useEffect(() => {
-        fetchData('/gesperf/api/users', setUsers);
-        fetchData('/gesperf/api/projects', setProjects);
-        fetchData('/gesperf/api/departement', setDepartments);
+        const timestamp = Date.now();
+        fetchData(`/gesperf/api/users?t=${timestamp}`, setUsers);
+        fetchData(`/gesperf/api/projects?t=${timestamp}`, setProjects);
+        fetchData(`/gesperf/api/departement?t=${timestamp}`, setDepartments);
     }, []);
 
     const handleUpdateTask = async (e: React.FormEvent) => {
